@@ -3,7 +3,7 @@
   <img src="docs/cover.svg" width="1200" alt="Delivery Recovery · A lost reply leaves one effect. Reading it back confirms the change without a second submission. Fictional example.">
 </picture></h1>
 
-[**Run the example**](#run-the-example) &nbsp; · &nbsp; [Compare two decisions](docs/decision-note.md) &nbsp; · &nbsp; [Use your data](docs/bring-your-data.md) &nbsp; · &nbsp; [Operator guide](docs/operator-guide.md) &nbsp; · &nbsp; [Input](examples/correction.json) &nbsp; · &nbsp; [Saved results](docs/results.json) &nbsp; · &nbsp; [Source](motivegraph_ledger/delivery.py)
+[**Run the example**](#run-the-example) &nbsp; · &nbsp; [Retry or Not?](docs/retry-or-not.md) &nbsp; · &nbsp; [Compare two decisions](docs/decision-note.md) &nbsp; · &nbsp; [Use your data](docs/bring-your-data.md) &nbsp; · &nbsp; [Operator guide](docs/operator-guide.md) &nbsp; · &nbsp; [Input](examples/correction.json) &nbsp; · &nbsp; [Saved results](docs/results.json) &nbsp; · &nbsp; [Source](motivegraph_ledger/delivery.py)
 
 **A lost reply leaves one effect. Reading it back confirms the change without a second submission.**
 
