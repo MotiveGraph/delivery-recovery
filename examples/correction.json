@@ -1,0 +1,32 @@
+{
+  "schema": "decision-readback/1",
+  "receipt": {
+    "schema": "operator-receipt/1",
+    "snapshot": "ded428827d1e62c6eaa35fbd6790a192b7c2b054df808615b077d715f1cdd2de",
+    "event": "decision-22",
+    "reference": "deal-e9e4bb2e0402636c",
+    "owner": "west-review",
+    "due": "2026-12-01T15:00:00Z",
+    "decision": "correct",
+    "at": "2026-12-01T12:00:00Z",
+    "reason": "BRANCH_MISMATCH",
+    "effects": [
+      {
+        "schema": "correction-receipt/1",
+        "event_id": "edit-7e930407077c00fed5f3861130cd3deef3cf5be7-0",
+        "snapshot": "ded428827d1e62c6eaa35fbd6790a192b7c2b054df808615b077d715f1cdd2de",
+        "revision": 1,
+        "deal": "deal-e9e4bb2e0402636c",
+        "before": "branch-8caaff817f53462a",
+        "after": "branch-cf98fed40d6e1211",
+        "action": "correct",
+        "recorded_at": "2026-12-01T12:00:00Z"
+      }
+    ],
+    "authority": "none"
+  },
+  "replay": false,
+  "changes": 1,
+  "authority": "none",
+  "external_actions": 0
+}

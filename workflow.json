@@ -1,0 +1,41 @@
+{
+  "authority": "none",
+  "checks": [
+    "Receipt contract",
+    "Same event after loss",
+    "Simulated effect and resubmission count"
+  ],
+  "commands": [
+    "python -I -B -S handoff.py --describe",
+    "python -I -B -S handoff.py --example",
+    "python -I -B -S handoff.py --init ../delivery-recovery-input",
+    "python -I -B -S handoff.py --folder ../delivery-recovery-input"
+  ],
+  "exits": {
+    "0": "REVIEW or successful setup",
+    "2": "INVALID",
+    "3": "HOLD",
+    "4": "UNVERIFIED"
+  },
+  "external_actions": 0,
+  "inputs": {
+    "correction.json": "examples/correction.json"
+  },
+  "not_checked": [
+    "Actual provider state",
+    "Provider support for event lookup",
+    "Live delivery or restoration"
+  ],
+  "output": "docs/decision.schema.json",
+  "parameters": {},
+  "purpose": "Rehearse a lost reply and read the same simulated event back once.",
+  "recovery": "Reacquire the complete correction receipt for a new event. Use the full journal for linked reversals or prior state.",
+  "reviewer": "Integration owner",
+  "runtime": "Python 3.12",
+  "save": "Append --save PATH to --example or --folder. Requires a new private .json file outside this project.",
+  "schema": "revenue-workflow/1",
+  "scope": "local-only",
+  "telemetry": false,
+  "version": "0.3.0",
+  "workflow": "delivery-recovery"
+}

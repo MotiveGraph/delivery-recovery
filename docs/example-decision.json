@@ -1,0 +1,29 @@
+{
+  "authority": "none",
+  "checked": [
+    "Receipt contract",
+    "Same event after loss",
+    "Simulated effect and resubmission count"
+  ],
+  "edition": "0.3.0",
+  "external_actions": 0,
+  "facts": {
+    "lost_reply": "UNKNOWN",
+    "original_due_preserved": true,
+    "readback": "CONFIRMED",
+    "simulated_effects": 1,
+    "submitted_again": false
+  },
+  "input_sha256": "f1e0c77229167467aeaa03275a7939400af9f09af36d0b4c9240fd9efe56d87f",
+  "mode": "example",
+  "next": "Verify your provider can look up the original event. This rehearsal cannot confirm a live delivery.",
+  "owner": "Integration owner",
+  "schema": "revenue-decision/1",
+  "state": "REVIEW",
+  "unchecked": [
+    "Actual provider state",
+    "Provider support for event lookup",
+    "Live delivery or restoration"
+  ],
+  "workflow": "delivery-recovery"
+}

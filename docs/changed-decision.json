@@ -1,0 +1,19 @@
+{
+  "authority": "none",
+  "checked": [],
+  "edition": "0.3.0",
+  "external_actions": 0,
+  "facts": {},
+  "mode": "supplied",
+  "next": "Reacquire the complete correction receipt for a new event. Use the full journal for linked reversals or prior state.",
+  "owner": "Integration owner",
+  "reason": "ENGINE_INPUT",
+  "schema": "revenue-decision/1",
+  "state": "INVALID",
+  "unchecked": [
+    "Actual provider state",
+    "Provider support for event lookup",
+    "Live delivery or restoration"
+  ],
+  "workflow": "delivery-recovery"
+}

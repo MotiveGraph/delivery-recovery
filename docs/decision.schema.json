@@ -1,0 +1,149 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "else": {
+    "not": {
+      "required": [
+        "input_sha256"
+      ]
+    },
+    "properties": {
+      "checked": {
+        "maxItems": 0
+      },
+      "facts": {
+        "maxProperties": 0
+      }
+    },
+    "required": [
+      "reason"
+    ]
+  },
+  "if": {
+    "properties": {
+      "state": {
+        "enum": [
+          "REVIEW",
+          "HOLD"
+        ]
+      }
+    }
+  },
+  "properties": {
+    "authority": {
+      "const": "none"
+    },
+    "checked": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "type": "array",
+      "uniqueItems": true
+    },
+    "edition": {
+      "const": "0.3.0"
+    },
+    "external_actions": {
+      "const": 0
+    },
+    "facts": {
+      "type": "object"
+    },
+    "input_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "mode": {
+      "enum": [
+        "example",
+        "supplied"
+      ]
+    },
+    "next": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "owner": {
+      "const": "Integration owner"
+    },
+    "reason": {
+      "pattern": "^[A-Z_]+$",
+      "type": "string"
+    },
+    "schema": {
+      "const": "revenue-decision/1"
+    },
+    "state": {
+      "enum": [
+        "REVIEW",
+        "HOLD",
+        "UNVERIFIED",
+        "INVALID"
+      ]
+    },
+    "unchecked": {
+      "const": [
+        "Actual provider state",
+        "Provider support for event lookup",
+        "Live delivery or restoration"
+      ]
+    },
+    "workflow": {
+      "const": "delivery-recovery"
+    }
+  },
+  "required": [
+    "schema",
+    "workflow",
+    "edition",
+    "mode",
+    "owner",
+    "state",
+    "authority",
+    "external_actions",
+    "checked",
+    "unchecked",
+    "facts",
+    "next"
+  ],
+  "then": {
+    "not": {
+      "required": [
+        "reason"
+      ]
+    },
+    "properties": {
+      "checked": {
+        "const": [
+          "Receipt contract",
+          "Same event after loss",
+          "Simulated effect and resubmission count"
+        ]
+      },
+      "facts": {
+        "additionalProperties": false,
+        "properties": {
+          "lost_reply": {},
+          "original_due_preserved": {},
+          "readback": {},
+          "simulated_effects": {},
+          "submitted_again": {}
+        },
+        "required": [
+          "lost_reply",
+          "original_due_preserved",
+          "readback",
+          "simulated_effects",
+          "submitted_again"
+        ],
+        "type": "object"
+      }
+    },
+    "required": [
+      "input_sha256"
+    ]
+  },
+  "title": "A revenue decision for human review",
+  "type": "object"
+}

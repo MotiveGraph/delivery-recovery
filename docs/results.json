@@ -1,0 +1,104 @@
+[
+  {
+    "arguments": [
+      "@work",
+      "--receipt",
+      "examples/correction.json",
+      "--fault",
+      "lost"
+    ],
+    "case": "Timeout after effect",
+    "exit": 3,
+    "result": {
+      "authority": "none",
+      "due": "2026-12-01T15:00:00Z",
+      "event": "decision-22",
+      "external_actions": 0,
+      "local_effects": 1,
+      "next": "Read back the same event. Keep capacity reserved.",
+      "outcome": "UNKNOWN",
+      "owner": "west-review",
+      "polls": 1,
+      "provider_receipt": null,
+      "reference": "deal-e9e4bb2e0402636c",
+      "reverses": null,
+      "schema": "delivery-readback/1",
+      "snapshot": "ded428827d1e62c6eaa35fbd6790a192b7c2b054df808615b077d715f1cdd2de",
+      "state": "HOLD",
+      "submitted": true
+    }
+  },
+  {
+    "arguments": [
+      "@work",
+      "--receipt",
+      "examples/correction.json"
+    ],
+    "case": "Same event readback",
+    "exit": 0,
+    "result": {
+      "authority": "none",
+      "due": "2026-12-01T15:00:00Z",
+      "event": "decision-22",
+      "external_actions": 0,
+      "local_effects": 1,
+      "next": "Compare the recorded effect with the next export.",
+      "outcome": "CONFIRMED",
+      "owner": "west-review",
+      "polls": 2,
+      "provider_receipt": "sim-27021e269a8a5d4103f1",
+      "reference": "deal-e9e4bb2e0402636c",
+      "reverses": null,
+      "schema": "delivery-readback/1",
+      "snapshot": "ded428827d1e62c6eaa35fbd6790a192b7c2b054df808615b077d715f1cdd2de",
+      "state": "REVIEW",
+      "submitted": false
+    }
+  },
+  {
+    "arguments": [
+      "@work",
+      "--receipt",
+      "examples/restored.json"
+    ],
+    "case": "Restore original branch",
+    "exit": 0,
+    "result": {
+      "authority": "none",
+      "due": "2026-12-01T15:00:00Z",
+      "event": "decision-23",
+      "external_actions": 0,
+      "local_effects": 1,
+      "next": "Compare the recorded effect with the next export.",
+      "outcome": "CONFIRMED",
+      "owner": "west-review",
+      "polls": 1,
+      "provider_receipt": "sim-86174a838ab07a7271c3",
+      "reference": "deal-e9e4bb2e0402636c",
+      "reverses": "decision-22",
+      "schema": "delivery-readback/1",
+      "snapshot": "ded428827d1e62c6eaa35fbd6790a192b7c2b054df808615b077d715f1cdd2de",
+      "state": "REVIEW",
+      "submitted": true
+    }
+  },
+  {
+    "arguments": [
+      "@work",
+      "--close",
+      "2026-12-01T15:01:00Z"
+    ],
+    "case": "Review outstanding duties",
+    "exit": 0,
+    "result": {
+      "as_of": "2026-12-01T15:01:00Z",
+      "authority": "none",
+      "compensated": 1,
+      "confirmed_events": 2,
+      "external_actions": 0,
+      "open": [],
+      "schema": "handoff-close/1",
+      "state": "REVIEW"
+    }
+  }
+]
