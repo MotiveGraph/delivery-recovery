@@ -1,26 +1,21 @@
 <h1><picture>
   <source media="(max-width: 600px)" srcset="docs/cover-small.svg">
-  <img src="docs/cover.svg" width="1200" alt="Delivery Recovery · A lost reply leaves one effect. Reading it back confirms the change without a second submission. Fictional example.">
+  <img src="docs/cover.svg" width="1200" alt="Delivery Recovery · Check whether an update landed before submitting it again.">
 </picture></h1>
 
-[**Run the example**](#run-the-example) &nbsp; · &nbsp; [Retry or Not?](docs/retry-or-not.md) &nbsp; · &nbsp; [Compare two decisions](docs/decision-note.md) &nbsp; · &nbsp; [Use your data](docs/bring-your-data.md) &nbsp; · &nbsp; [Operator guide](docs/operator-guide.md) &nbsp; · &nbsp; [Input](examples/correction.json) &nbsp; · &nbsp; [Saved results](docs/results.json) &nbsp; · &nbsp; [Source](motivegraph_ledger/delivery.py)
+**A timeout can follow a successful CRM write.** Rehearse the recovery path with a correction receipt and a local provider simulator. A new event ID on retry can apply the same business change twice.
 
-**A lost reply leaves one effect. Reading it back confirms the change without a second submission.**
+[**Use your data**](#use-your-own-data) &nbsp; · &nbsp; [Output JSON](docs/example-decision.json) &nbsp; · &nbsp; [Retry or Not?](docs/retry-or-not.md) &nbsp; · &nbsp; [Delivery journal](motivegraph_ledger/delivery.py)
 
-An operator submits a correction. The simulated provider records it, then its reply disappears. The journal has an unresolved obligation. A fresh event ID could apply the correction twice.
-
-## Run the example
-
-Open a terminal at the root of the extracted folder. Use Python 3.12. The fictional example runs locally without installing packages or connecting an account.
-
-~~~sh
-python -I -B -S try_case.py
-python -I -B -S try_case.py --json
-~~~
-
-The first command checks each saved outcome. The second prints the evidence behind it. Exit 0 from the rehearsal means the outputs match, including any holds. Open [Review.html](Review.html) locally to make your own call and compare the outcomes.
+| Recovery after an uncertain write | What to expect |
+| --- | --- |
+| **Bring** | One correction receipt with its original event identity, target, revision and deadline. |
+| **Read** | The initial unknown outcome, a lookup of the same event and the number of simulated effects. |
+| **Integration owner** | Confirm that your actual provider supports a matching lookup. Keep conflicting or missing evidence with the integration owner. |
 
 ## Can the operator safely retry after a timeout?
+
+In this local simulation, the destination records a correction and loses the response. A readback confirms one effect with no second submission.
 
 <picture>
   <source media="(max-width: 600px)" srcset="docs/decision-small.svg">
@@ -36,13 +31,53 @@ The first command checks each saved outcome. The second prints the evidence behi
 
 Compare the correction with the [linked restoration](examples/restored.json). Trace the original event, the event it reverses and the two separate receipts in [the local results](docs/results.json).
 
+[Saved outcomes](docs/results.json) &nbsp; · &nbsp; [Correction receipt](examples/correction.json)
+
+## Use your own data
+
+Use Python 3.12 in the project root. Start in a private workspace with a new sibling folder. The first command creates sample files. The second reads that folder locally.
+
+~~~sh
+python -I -B -S handoff.py --init ../delivery-recovery-input
+python -I -B -S handoff.py --folder ../delivery-recovery-input
+~~~
+
+Keep the original export read-only. Follow the [input map](docs/bring-your-data.md#input-map) to replace the sample files together for one authorized review. Run only the `--folder` command again. Keep the inputs and results outside Git.
+
+**Read the result.** Compare `lost_reply` with `readback`. Then inspect `submitted_again` and `simulated_effects`. A second request could produce an additional effect even if the payload is unchanged.
+
+[Operator guide](docs/operator-guide.md) · [Decision schema](docs/decision.schema.json) · [Save the decision privately](docs/bring-your-data.md#save-the-decision-privately)
+
+## Review a folder
+
+The folder command uses fictional inputs for this run. Readback confirms one simulated effect after a lost response. No second submission occurs.
+
+~~~sh
+python -I -B -S handoff.py --example
+~~~
+
+Expect `REVIEW` and exit 0. Verify your provider can look up the original event. This rehearsal cannot confirm a live delivery.
+
+[Set up your own folder](docs/bring-your-data.md) · [Expected summary](docs/example-decision.json) · [Change one condition](docs/changed-decision.json) · [Command reference](workflow.json)
+
+## Run the example
+
+From the project root, use Python 3.12 to run the fictional case locally.
+
+~~~sh
+python -I -B -S try_case.py
+python -I -B -S try_case.py --json
+~~~
+
+Use `--json` to inspect the evidence. A successful replay can include a held decision. Open [Review.html](Review.html) locally to compare the outcomes.
+
 ## How the decision works
 
 Persist the intended event before calling the simulator. Keep the same event and body while the outcome is uncertain. A readback can confirm the original submission. A later reversal needs a new event linked to the first one.
 
 ## Change the inputs
 
-Copy the necessary inputs to a private folder outside the repository. Preserve a baseline and use a separate, authorized source for the facts that govern the decision. Start with the bundled example below.
+Try one change in a separate practice copy. Keep the original as a baseline.
 
 Replace `LOCAL-TRIAL` with the path to a new private directory outside the checkout. Keep the path unchanged for the four commands. The first call intentionally exits 3.
 
@@ -63,23 +98,13 @@ Reserve capacity until the original outcome is known. Confirm the receipt agains
 
 The provider here is a local simulation. A live integration needs an actual lookup contract, durable event uniqueness and an owner for uncertain outcomes. The demo cannot guarantee delivery semantics at a third party.
 
-## Review a folder
-
-Readback confirms one simulated effect after a lost response. No second submission occurs. This is the fictional input for the folder command.
-
-~~~sh
-python -I -B -S handoff.py --example
-~~~
-
-Expect `REVIEW` and exit 0. Verify your provider can look up the original event. This rehearsal cannot confirm a live delivery.
-
-[Set up your own folder](docs/bring-your-data.md) · [Expected summary](docs/example-decision.json) · [Change one condition](docs/changed-decision.json) · [Command reference](workflow.json)
-
 ## In the next review
 
 Track unknown deliveries, time to resolution and duplicate effects per distinct operation. Keep unresolved lookups in the report until the actual state is known.
 
 [Compare both results and prepare the owner’s decision note](docs/decision-note.md)
+
+Once the change is confirmed, rebuild the affected approval list in [Approval Graph](https://github.com/MotiveGraph/approval-graph) from a verified readback and the current register.
 
 ## Scope and feedback
 

@@ -4,22 +4,11 @@
 
 **Integration owner** · Rehearse a lost reply and read the same simulated event back once.
 
-## Reproduce the supplied decision
-
-Use Python 3.12 from the root of a complete copy. The commands use the standard library. No service or package installation is required.
-
-~~~sh
-python -I -B -S handoff.py --describe
-python -I -B -S handoff.py --example
-~~~
-
-**REVIEW** · Readback confirms one simulated effect after a lost response. No second submission occurs.
-
-UNKNOWN describes the observed response. CONFIRMED describes a later lookup of the same event. The simulated effect count stays at one. A new run starts with a fresh journal.
-
-[Inspect the fictional decision](example-decision.json). Verify your provider can look up the original event. This rehearsal cannot confirm a live delivery.
+[Map the files](#input-map) · [Read the decision](#what-to-take-to-the-meeting) · [Run the supplied case](#reproduce-the-supplied-decision)
 
 ## Set up a separate folder
+
+Use Python 3.12 from the root of a complete copy. The commands use the standard library. No service or package installation is required.
 
 Run both lines once unchanged to practice. The first creates a new sibling folder containing fictional inputs. The second reads that folder and returns the same decision in supplied mode. A copied example is still fictional.
 
@@ -43,6 +32,8 @@ Supply an initial correction receipt. The program starts a fresh local simulatio
 [See the changed decision](changed-decision.json) · Expected state `INVALID`.
 
 ## What to take to the meeting
+
+**Integration owner** — Compare `lost_reply` with `readback`. Then inspect `submitted_again` and `simulated_effects`. A second request could produce an additional effect even if the payload is unchanged.
 
 Confirm an authoritative lookup exists before relying on recovery from a lost response.
 
@@ -74,6 +65,19 @@ The result contains a state, an owner, the scope of the check and the next actio
 Reacquire the complete correction receipt for a new event. Use the full journal for linked reversals or prior state.
 
 A completed replay and a decision answer different questions. The replay can pass while the decision is HOLD. Missing evidence can also cause a parser to reject a file. Treat every nonzero status as a stop.
+
+## Reproduce the supplied decision
+
+~~~sh
+python -I -B -S handoff.py --describe
+python -I -B -S handoff.py --example
+~~~
+
+**REVIEW** · Readback confirms one simulated effect after a lost response. No second submission occurs.
+
+UNKNOWN describes the observed response. CONFIRMED describes a later lookup of the same event. The simulated effect count stays at one. A new run starts with a fresh journal.
+
+[Inspect the fictional decision](example-decision.json). Verify your provider can look up the original event. This rehearsal cannot confirm a live delivery.
 
 ## Local operating limits
 

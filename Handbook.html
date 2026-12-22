@@ -33,35 +33,125 @@ button{border:1px solid var(--rule);color:var(--link);background:var(--paper);bo
 [hidden],.mobile{display:none!important}
 @media(max-width:920px){.layout{grid-template-columns:1fr;padding-top:16px;gap:12px;margin:auto;max-width:820px}.mobile{display:block!important}aside{position:static;max-height:none;padding:0;overflow:visible}.enhanced aside:not(.open) .contents{display:none}body{font-size:16px}pre{padding:14px}nav a{min-height:42px}.head a:first-child{font-size:17px}.head{gap:6px 14px}.head a:last-child{font-size:14px}}
 @media print{aside,header,.raw{display:none}.layout{display:block}article{break-after:page}pre{color:black;background:white}}
-</style><link rel="stylesheet" href="docs/design/fonts.css"><link rel="stylesheet" href="docs/design/theme.css"></head>
-<body class="manual"><header><div class="head"><a href="#doc-readme">Delivery Recovery</a><a href="Review.html">Explore the case</a></div></header>
+</style><link rel="stylesheet" href="docs/design/fonts.css"><link rel="stylesheet" href="docs/design/theme.css"><style>
+.manual .head,.manual .layout{max-width:1320px}
+.manual header{background:var(--paper)}
+.manual .head{min-height:74px}
+.manual .head a:first-child{letter-spacing:-.035em;font-weight:610}
+.manual .head a:last-child{font-size:15px;font-weight:540;text-decoration:underline;text-underline-offset:4px}
+.manual aside nav{border-top:1px solid var(--rule);padding-top:10px}
+.manual aside a,.manual input,.manual button,.manual select{border-radius:2px}
+.manual aside a[aria-current=page]{color:var(--link);background:#edf1ff;box-shadow:inset 2px 0 var(--link)}
+.manual aside a:hover{color:var(--link)}
+.manual aside input{padding-inline:12px}
+.manual aside label{font-size:14px;font-weight:580}
+.manual .head .identity{display:flex;gap:14px;align-items:baseline}
+.manual .kind{font:490 12px/1.4 Consolas,monospace;letter-spacing:.05em;color:var(--link)}
+.manual article .raw{padding-top:22px;margin-top:44px}
+.manual main{max-width:930px}
+.manual article h2{margin-top:1.55em;line-height:1.2;font-weight:540}
+.manual article h1:has(picture){border-bottom:1px solid var(--rule);margin-bottom:24px}
+.manual article h1:has(picture)+p{font-size:clamp(17px,1.4vw,20px);line-height:1.48;letter-spacing:-.015em}
+.manual article p{max-width:80ch}
+.manual article h1:has(picture)+p+p{font-size:.95em}
+.manual a{text-decoration-color:#8299ff;overflow-wrap:anywhere}
+.manual a:hover{text-decoration-color:currentColor}
+.manual .jump{display:grid;grid-template-columns:max-content minmax(0,1fr);align-items:center;gap:15px;padding-bottom:14px;border-bottom:1px solid var(--rule);margin-bottom:20px}
+.manual .jump span{font:500 13px/1.25 Consolas,monospace;letter-spacing:.03em;color:var(--sub)}
+.manual select{font:480 15px/1.35 Geist,Arial,sans-serif;background:var(--paper);color:var(--link);width:100%;max-width:100%;min-width:0;min-height:39px;padding:5px 10px;border:1px solid var(--rule);cursor:pointer}
+.manual table{border:0;font-size:clamp(15px,1.2vw,16px);line-height:1.47}
+.manual td,.manual th{border:0;border-bottom:1px solid var(--rule);padding:13px 15px 13px 9px}
+.manual th{font-weight:580;background:var(--soft);border-top:1px solid var(--rule)}
+.manual td:first-child{font-weight:550}
+.manual th:first-child,.manual td:first-child{padding-left:12px}
+.manual td a{font-weight:500}
+.manual tbody tr:hover{background:#f6f8ff}
+.manual .table{margin:22px 0}
+.manual article pre{background:#0e142a;color:#f1f4ff;border-radius:2px;font-size:14px;padding:18px 22px;line-height:1.65}
+.manual article picture{margin-block:24px}
+.manual article figure{margin:1.45em 0 1.8em}
+.manual article figure picture{margin:0}
+.manual figcaption{color:var(--sub);font:440 15px/1.45 Geist,Arial,sans-serif;border-left:2px solid var(--link);margin:13px 1px 0;padding-left:12px}
+.manual article h1 picture{margin:0}
+.manual article picture img{border-radius:0}
+.manual article p code{font-size:.85em}
+.manual a[target=_blank]:after{content:" ↗";font-size:.85em}
+@media (max-width:920px){
+.manual .head{min-height:60px}
+.manual .layout{gap:12px}
+.manual .head .identity{gap:10px}
+.manual .head a:last-child{font-size:14px}
+.manual aside button{width:100%;text-align:left;font-weight:530}
+.manual aside button:after{content:" +";float:right}
+.manual aside button[aria-expanded=true]:after{content:" −"}
+.manual nav{max-height:54dvh;overflow:auto}
+.manual .jump{border:0;padding:0;margin-bottom:14px}
+.manual .jump select{font-size:16px;min-height:44px}
+.manual .jump span{font-size:12px}
+.manual table{font-size:15px}
+.manual aside .contents{margin-top:14px}
+}
+@media(max-width:660px){
+.manual .head .kind{display:none}
+.manual .head a:first-child{font-size:18px}
+.manual .head a:last-child{font-size:13px}
+.manual article h2{font-size:23px}
+.manual h1{hyphens:auto}
+.manual .intro-table table,.manual .intro-table tbody,.manual .intro-table tr{display:block;width:100%}
+.manual .intro-table thead{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}
+.manual .intro-table td,.manual .intro-table td:first-child{display:block;min-width:0;border:0;padding:3px 0}
+.manual .intro-table tr{border-bottom:1px solid var(--rule);padding:11px 0}
+.manual .intro-table tr:first-child{border-top:1px solid var(--rule)}
+.manual .intro-table td:first-child{font-size:17px;font-weight:600}
+.manual .intro-table td:last-child{padding-bottom:7px}
+.manual article pre{font-size:13px;padding:14px}
+.manual .intro-table{margin-top:20px}
+}
+@media print{.manual .jump{display:none}.manual article pre{background:transparent;color:#000}}
+</style></head>
+<body class="manual"><header><div class="head"><div class="identity"><a href="#doc-readme">Delivery Recovery</a><span class="kind">FIELD GUIDE</span></div><a href="Review.html">Explore the case</a></div></header>
 <div class="layout"><aside><button class="mobile" aria-expanded="false" aria-controls="contents">Find a guide</button><div id="contents" class="contents">
 <label for="find">Search this handbook</label><input id="find" type="search" autocomplete="off" placeholder="Topic or field name">
 <nav aria-label="Handbook"><a href="#doc-readme">Overview</a>
+<a href="#doc-docs--bring-your-data">Use your data</a>
 <a href="#doc-docs--operator-guide">Operator guide</a>
-<a href="#doc-docs--bring-your-data">Bring your own data</a>
 <a href="#doc-docs--decision-note">Did the first operation land before the reply was lost?</a>
-<a href="#doc-docs--design--readme">Type and illustrations</a>
+<a href="#doc-docs--design--readme">Delivery Recovery illustrations</a>
 <a href="#doc-docs--replay">Replay the decision</a>
+<a href="#doc-docs--retry-or-not">Retry or Not?</a>
 <a href="#doc-contributing">Report a discrepancy</a>
 <a href="#doc-security">Safe use</a></nav><p role="status" class="nothing" hidden>No matching guides. Try another term.</p></div></aside>
-<main><article id="doc-readme" tabindex="-1" aria-label="Overview"><h1><picture>  <source media="(max-width: 600px)" srcset="docs/cover-small.svg">  <img src="docs/cover.svg" width="1200" alt="Delivery Recovery · A lost reply leaves one effect. Reading it back confirms the change without a second submission. Fictional example."></picture></h1>
-<p><a href="#doc-readme___run-the-example"><strong>Run the example</strong></a>   ·   <a href="#doc-docs--decision-note">Compare two decisions</a>   ·   <a href="#doc-docs--bring-your-data">Use your data</a>   ·   <a href="#doc-docs--operator-guide">Operator guide</a>   ·   <a href="examples/correction.json">Input</a>   ·   <a href="docs/results.json">Saved results</a>   ·   <a href="motivegraph_ledger/delivery.py">Source</a></p>
-<p><strong>A lost reply leaves one effect. Reading it back confirms the change without a second submission.</strong></p>
-<p>An operator submits a correction. The simulated provider records it, then its reply disappears. The journal has an unresolved obligation. A fresh event ID could apply the correction twice.</p>
-<h2 id="doc-readme___run-the-example">Run the example</h2>
-<p>Open a terminal at the root of the extracted folder. Use Python 3.12. The fictional example runs locally without installing packages or connecting an account.</p>
-<pre><code>python -I -B -S try_case.py
-python -I -B -S try_case.py --json</code></pre>
-<p>The first command checks each saved outcome. The second prints the evidence behind it. Exit 0 from the rehearsal means the outputs match, including any holds. Open <a href="Review.html">Review.html</a> locally to make your own call and compare the outcomes.</p>
+<main><label id="section-nav" class="jump" hidden><span>ON THIS PAGE</span><select aria-label="Jump to section"></select></label><article id="doc-readme" tabindex="-1" aria-label="Overview"><h1><picture>  <source media="(max-width: 600px)" srcset="docs/cover-small.svg">  <img src="docs/cover.svg" width="1200" alt="Delivery Recovery · Check whether an update landed before submitting it again."></picture></h1>
+<p><strong>A timeout can follow a successful CRM write.</strong> Rehearse the recovery path with a correction receipt and a local provider simulator. A new event ID on retry can apply the same business change twice.</p>
+<p><a href="#doc-readme___use-your-own-data"><strong>Use your data</strong></a>   ·   <a href="docs/example-decision.json">Output JSON</a>   ·   <a href="#doc-docs--retry-or-not">Retry or Not?</a>   ·   <a href="motivegraph_ledger/delivery.py">Delivery journal</a></p>
+<div class="table intro-table" tabindex="0"><table><thead><tr><th>Recovery after an uncertain write</th><th>What to expect</th></tr></thead><tbody><tr><td><strong>Bring</strong></td><td>One correction receipt with its original event identity, target, revision and deadline.</td></tr><tr><td><strong>Read</strong></td><td>The initial unknown outcome, a lookup of the same event and the number of simulated effects.</td></tr><tr><td><strong>Integration owner</strong></td><td>Confirm that your actual provider supports a matching lookup. Keep conflicting or missing evidence with the integration owner.</td></tr></tbody></table></div>
 <h2 id="doc-readme___can-the-operator-safely-retry-after-a-timeout">Can the operator safely retry after a timeout?</h2>
-<picture>  <source media="(max-width: 600px)" srcset="docs/decision-small.svg">  <img src="docs/decision.svg" width="1080" alt="A lost reply leaves one effect. Reading it back confirms the change without a second submission. Fictional case."></picture>
+<p>In this local simulation, the destination records a correction and loses the response. A readback confirms one effect with no second submission.</p>
+<figure data-picture aria-labelledby="fig-1"><picture>  <source media="(max-width: 600px)" srcset="docs/decision-small.svg">  <img src="docs/decision.svg" width="1080" alt="A lost reply leaves one effect. Reading it back confirms the change without a second submission. Fictional case."></picture><figcaption id="fig-1">1 confirmed effect and no second submission. The earlier timeout was inconclusive.</figcaption></figure>
 <div class="table" tabindex="0"><table><thead><tr><th>Scenario</th><th>Result</th><th>Interpretation</th></tr></thead><tbody><tr><td>Lost reply</td><td><strong>1 effect</strong></td><td>The simulator applied the correction. The caller lacks a reply. Keep the event open and preserve the original request.</td></tr><tr><td>Read back</td><td><strong>0 new submits</strong></td><td>Event decision-22 now has a receipt. The simulator still reports one effect for that event.</td></tr><tr><td>Restore</td><td><strong>1 reversal</strong></td><td>Event decision-23 explicitly reverses decision-22. Its separate receipt preserves both decisions.</td></tr><tr><td>Close</td><td><strong>0 open</strong></td><td>The simulated journal has one compensation and no open duty at 15:01. Check the next source export separately.</td></tr></tbody></table></div>
 <p>Compare the correction with the <a href="examples/restored.json">linked restoration</a>. Trace the original event, the event it reverses and the two separate receipts in <a href="docs/results.json">the local results</a>.</p>
+<p><a href="docs/results.json">Saved outcomes</a>   ·   <a href="examples/correction.json">Correction receipt</a></p>
+<h2 id="doc-readme___use-your-own-data">Use your own data</h2>
+<p>Use Python 3.12 in the project root. Start in a private workspace with a new sibling folder. The first command creates sample files. The second reads that folder locally.</p>
+<pre><code>python -I -B -S handoff.py --init ../delivery-recovery-input
+python -I -B -S handoff.py --folder ../delivery-recovery-input</code></pre>
+<p>Keep the original export read-only. Follow the <a href="#doc-docs--bring-your-data___input-map">input map</a> to replace the sample files together for one authorized review. Run only the <code>--folder</code> command again. Keep the inputs and results outside Git.</p>
+<p><strong>Read the result.</strong> Compare <code>lost_reply</code> with <code>readback</code>. Then inspect <code>submitted_again</code> and <code>simulated_effects</code>. A second request could produce an additional effect even if the payload is unchanged.</p>
+<p><a href="#doc-docs--operator-guide">Operator guide</a> · <a href="docs/decision.schema.json">Decision schema</a> · <a href="#doc-docs--bring-your-data___save-the-decision-privately">Save the decision privately</a></p>
+<h2 id="doc-readme___review-a-folder">Review a folder</h2>
+<p>The folder command uses fictional inputs for this run. Readback confirms one simulated effect after a lost response. No second submission occurs.</p>
+<pre><code>python -I -B -S handoff.py --example</code></pre>
+<p>Expect <code>REVIEW</code> and exit 0. Verify your provider can look up the original event. This rehearsal cannot confirm a live delivery.</p>
+<p><a href="#doc-docs--bring-your-data">Set up your own folder</a> · <a href="docs/example-decision.json">Expected summary</a> · <a href="docs/changed-decision.json">Change one condition</a> · <a href="workflow.json">Command reference</a></p>
+<h2 id="doc-readme___run-the-example">Run the example</h2>
+<p>From the project root, use Python 3.12 to run the fictional case locally.</p>
+<pre><code>python -I -B -S try_case.py
+python -I -B -S try_case.py --json</code></pre>
+<p>Use <code>--json</code> to inspect the evidence. A successful replay can include a held decision. Open <a href="Review.html">Review.html</a> locally to compare the outcomes.</p>
 <h2 id="doc-readme___how-the-decision-works">How the decision works</h2>
 <p>Persist the intended event before calling the simulator. Keep the same event and body while the outcome is uncertain. A readback can confirm the original submission. A later reversal needs a new event linked to the first one.</p>
 <h2 id="doc-readme___change-the-inputs">Change the inputs</h2>
-<p>Copy the necessary inputs to a private folder outside the repository. Preserve a baseline and use a separate, authorized source for the facts that govern the decision. Start with the bundled example below.</p>
+<p>Try one change in a separate practice copy. Keep the original as a baseline.</p>
 <p>Replace <code>LOCAL-TRIAL</code> with the path to a new private directory outside the checkout. Keep the path unchanged for the four commands. The first call intentionally exits 3.</p>
 <pre><code>python -I -B -S review.py LOCAL-TRIAL --receipt examples/correction.json --fault lost
 python -I -B -S review.py LOCAL-TRIAL --receipt examples/correction.json
@@ -72,17 +162,49 @@ python -I -B -S review.py LOCAL-TRIAL --close 2026-12-01T15:01:00Z</code></pre>
 <h2 id="doc-readme___who-decides-next">Who decides next</h2>
 <p>Reserve capacity until the original outcome is known. Confirm the receipt against the next authoritative export. If a restoration is authorized, retain both records and compare their links before marking the duty closed.</p>
 <p>The provider here is a local simulation. A live integration needs an actual lookup contract, durable event uniqueness and an owner for uncertain outcomes. The demo cannot guarantee delivery semantics at a third party.</p>
-<h2 id="doc-readme___review-a-folder">Review a folder</h2>
-<p>Readback confirms one simulated effect after a lost response. No second submission occurs. This is the fictional input for the folder command.</p>
-<pre><code>python -I -B -S handoff.py --example</code></pre>
-<p>Expect <code>REVIEW</code> and exit 0. Verify your provider can look up the original event. This rehearsal cannot confirm a live delivery.</p>
-<p><a href="#doc-docs--bring-your-data">Set up your own folder</a> · <a href="docs/example-decision.json">Expected summary</a> · <a href="docs/changed-decision.json">Change one condition</a> · <a href="workflow.json">Command reference</a></p>
 <h2 id="doc-readme___in-the-next-review">In the next review</h2>
 <p>Track unknown deliveries, time to resolution and duplicate effects per distinct operation. Keep unresolved lookups in the report until the actual state is known.</p>
 <p><a href="#doc-docs--decision-note">Compare both results and prepare the owner’s decision note</a></p>
+<p>Once the change is confirmed, rebuild the affected approval list in <a href="https://github.com/MotiveGraph/approval-graph">Approval Graph</a> from a verified readback and the current register.</p>
 <h2 id="doc-readme___scope-and-feedback">Scope and feedback</h2>
 <p>Version 0.3.0. See the <a href="LICENSE">rights notice</a>. This edition adds no project-wide open-source license. After extraction, open <a href="Handbook.html">Handbook.html</a> to search the guides offline. On GitHub the HTML links display source code. <a href="#doc-security">Safe use</a> · <a href="#doc-contributing">Report a discrepancy</a></p>
 <p><a href="#doc-docs--design--readme">Type and illustration notices</a></p><p class="raw"><a href="README.md">Markdown source</a> · <a href="#doc-readme">Back to overview</a></p></article>
+<article id="doc-docs--bring-your-data" tabindex="-1" aria-label="Use your data"><h1 id="doc-docs--bring-your-data___bring-your-own-data">Bring your own data</h1>
+<p><a href="#doc-readme">Overview</a> · <a href="#doc-docs--operator-guide">Operator guide</a> · <a href="workflow.json">Workflow contract</a> · <a href="docs/decision.schema.json">Decision schema</a></p>
+<p><strong>Integration owner</strong> · Rehearse a lost reply and read the same simulated event back once.</p>
+<p><a href="#doc-docs--bring-your-data___input-map">Map the files</a> · <a href="#doc-docs--bring-your-data___what-to-take-to-the-meeting">Read the decision</a> · <a href="#doc-docs--bring-your-data___reproduce-the-supplied-decision">Run the supplied case</a></p>
+<h2 id="doc-docs--bring-your-data___set-up-a-separate-folder">Set up a separate folder</h2>
+<p>Use Python 3.12 from the root of a complete copy. The commands use the standard library. No service or package installation is required.</p>
+<p>Run both lines once unchanged to practice. The first creates a new sibling folder containing fictional inputs. The second reads that folder and returns the same decision in supplied mode. A copied example is still fictional.</p>
+<pre><code>python -I -B -S handoff.py --init ../delivery-recovery-input
+python -I -B -S handoff.py --folder ../delivery-recovery-input</code></pre>
+<p>Work in an approved private location. Keep originals read-only. Collect one complete, authorized cut and replace the examples together. Use opaque IDs wherever the contract permits. Keep credentials and unrelated records out.</p>
+<h2 id="doc-docs--bring-your-data___input-map">Input map</h2>
+<div class="table" tabindex="0"><table><thead><tr><th>File relative to the new folder</th><th>Example in this project</th></tr></thead><tbody><tr><td><code>correction.json</code></td><td><a href="examples/correction.json">examples/correction.json</a></td></tr></tbody></table></div>
+<p>Supply an initial correction receipt. The program starts a fresh local simulation, loses the response and checks the same event. It cannot query a real provider. Preserve the authoritative event and use a supported lookup if a live response is missing.</p>
+<p><strong>Change one thing in a practice copy.</strong> Use examples/restored.json in place of correction.json in the practice copy. A restoration requires its earlier event. Use the durable example to test a linked reversal.</p>
+<p><a href="docs/changed-decision.json">See the changed decision</a> · Expected state <code>INVALID</code>.</p>
+<h2 id="doc-docs--bring-your-data___what-to-take-to-the-meeting">What to take to the meeting</h2>
+<p><strong>Integration owner</strong> — Compare <code>lost_reply</code> with <code>readback</code>. Then inspect <code>submitted_again</code> and <code>simulated_effects</code>. A second request could produce an additional effect even if the payload is unchanged.</p>
+<p>Confirm an authoritative lookup exists before relying on recovery from a lost response.</p>
+<div class="table" tabindex="0"><table><thead><tr><th>What the command checks</th><th>What the owner still needs to establish</th></tr></thead><tbody><tr><td>Receipt contract</td><td>Actual provider state</td></tr><tr><td>Same event after loss</td><td>Provider support for event lookup</td></tr><tr><td>Simulated effect and resubmission count</td><td>Live delivery or restoration</td></tr></tbody></table></div>
+<p>Read the two columns independently. They list the scope of the review and the questions outside it.</p>
+<h2 id="doc-docs--bring-your-data___save-the-decision-privately">Save the decision privately</h2>
+<p>Append <code>--save</code> and a new path outside the project to an example or folder run. For a separate receipt from the practice folder, run the line below.</p>
+<pre><code>python -I -B -S handoff.py --folder ../delivery-recovery-input --save ../delivery-recovery-decision.json</code></pre>
+<p>The result contains a state, an owner, the scope of the check and the next action. Completed checks also include facts and a fingerprint of the input bytes, controls, workflow and edition. A match supports repeatability. It cannot authenticate the person or system that supplied the files.</p>
+<div class="table" tabindex="0"><table><thead><tr><th>Exit</th><th>Meaning</th><th>Owner action</th></tr></thead><tbody><tr><td>0</td><td>REVIEW or successful setup</td><td>Read the evidence before approving any change.</td></tr><tr><td>3</td><td>HOLD</td><td>Keep the restriction in force. Follow the next action.</td></tr><tr><td>4</td><td>UNVERIFIED</td><td>Reacquire missing, changed or out-of-scope evidence.</td></tr><tr><td>2</td><td>INVALID or command error</td><td>Check the parameters, formats and output path. Ignore any incomplete output.</td></tr></tbody></table></div>
+<p>Reacquire the complete correction receipt for a new event. Use the full journal for linked reversals or prior state.</p>
+<p>A completed replay and a decision answer different questions. The replay can pass while the decision is HOLD. Missing evidence can also cause a parser to reject a file. Treat every nonzero status as a stop.</p>
+<h2 id="doc-docs--bring-your-data___reproduce-the-supplied-decision">Reproduce the supplied decision</h2>
+<pre><code>python -I -B -S handoff.py --describe
+python -I -B -S handoff.py --example</code></pre>
+<p><strong>REVIEW</strong> · Readback confirms one simulated effect after a lost response. No second submission occurs.</p>
+<p>UNKNOWN describes the observed response. CONFIRMED describes a later lookup of the same event. The simulated effect count stays at one. A new run starts with a fresh journal.</p>
+<p><a href="docs/example-decision.json">Inspect the fictional decision</a>. Verify your provider can look up the original event. This rehearsal cannot confirm a live delivery.</p>
+<h2 id="doc-docs--bring-your-data___local-operating-limits">Local operating limits</h2>
+<ul><li>Only the named files are read from the input folder. Extra files are ignored. Use regular local files, up to 8 MiB each and 32 MiB combined. Individual engines can impose tighter limits.</li><li>Review runs use a temporary local copy and reread the named inputs before returning facts. Use an approved temporary directory. An interrupted run can leave temporary files.</li><li>Keep amounts in the reported currency and unit. Never add overlapping exposure across reports. A missing value is unknown.</li><li>Keep the receipt private. It can expose commercial values even without raw rows. Recheck source freshness, permissions and earlier decisions before taking action. No command here sends, writes back to a provider or grants approval.</li></ul>
+<p><a href="#doc-security">Privacy and reporting</a> · <a href="#doc-docs--design--readme">Type and illustration notices</a></p><p class="raw"><a href="docs/bring-your-data.md">Markdown source</a> · <a href="#doc-readme">Back to overview</a></p></article>
 <article id="doc-docs--operator-guide" tabindex="-1" aria-label="Operator guide"><h1 id="doc-docs--operator-guide___recover-a-lost-reply-without-repeating-a-write">Recover a lost reply without repeating a write</h1>
 <p>Start with a private empty directory outside this checkout. Use the same directory on every line. Replace <code>LOCAL-TRIAL</code> with its path. The provider, delivery journal and clock are local examples.</p>
 <pre><code>python -I -B -S review.py LOCAL-TRIAL --receipt examples/correction.json --fault lost
@@ -95,40 +217,6 @@ python -I -B -S review.py LOCAL-TRIAL --close 2026-12-01T15:01:00Z</code></pre>
 <p>For another rehearsal use a new directory and a CRM Reconcile <code>decision-readback/1</code> or its inner <code>operator-receipt/1</code>. Compare the <a href="examples/correction.json">correction</a> with the restoration before changing anything. A retry must keep the original event and payload. Minting a replacement key hides a duplicate.</p>
 <p>Run <code>--fault refuse</code>, <code>unavailable</code>, <code>partial</code> or <code>conflict</code> on separate fresh attempts. <code>UNKNOWN</code> keeps capacity reserved. Ask for a readback. A refusal stops that attempt. A dispute requires an independent reconciliation. Never convert silence into a definitive refusal. A local readback alone gives no production authority.</p>
 <p>The simulator makes failures reproducible. A real integration must supply authenticated access, atomic persistence, provider retention and key scope, bounded polling, reconciliation ownership, audit retention and a separately approved compensation path. Without those guarantees keep delivery disabled.</p><p class="raw"><a href="docs/operator-guide.md">Markdown source</a> · <a href="#doc-readme">Back to overview</a></p></article>
-<article id="doc-docs--bring-your-data" tabindex="-1" aria-label="Bring your own data"><h1 id="doc-docs--bring-your-data___bring-your-own-data">Bring your own data</h1>
-<p><a href="#doc-readme">Overview</a> · <a href="#doc-docs--operator-guide">Operator guide</a> · <a href="workflow.json">Workflow contract</a> · <a href="docs/decision.schema.json">Decision schema</a></p>
-<p><strong>Integration owner</strong> · Rehearse a lost reply and read the same simulated event back once.</p>
-<h2 id="doc-docs--bring-your-data___reproduce-the-supplied-decision">Reproduce the supplied decision</h2>
-<p>Use Python 3.12 from the root of a complete copy. The commands use the standard library. No service or package installation is required.</p>
-<pre><code>python -I -B -S handoff.py --describe
-python -I -B -S handoff.py --example</code></pre>
-<p><strong>REVIEW</strong> · Readback confirms one simulated effect after a lost response. No second submission occurs.</p>
-<p>UNKNOWN describes the observed response. CONFIRMED describes a later lookup of the same event. The simulated effect count stays at one. A new run starts with a fresh journal.</p>
-<p><a href="docs/example-decision.json">Inspect the fictional decision</a>. Verify your provider can look up the original event. This rehearsal cannot confirm a live delivery.</p>
-<h2 id="doc-docs--bring-your-data___set-up-a-separate-folder">Set up a separate folder</h2>
-<p>Run both lines once unchanged to practice. The first creates a new sibling folder containing fictional inputs. The second reads that folder and returns the same decision in supplied mode. A copied example is still fictional.</p>
-<pre><code>python -I -B -S handoff.py --init ../delivery-recovery-input
-python -I -B -S handoff.py --folder ../delivery-recovery-input</code></pre>
-<p>Work in an approved private location. Keep originals read-only. Collect one complete, authorized cut and replace the examples together. Use opaque IDs wherever the contract permits. Keep credentials and unrelated records out.</p>
-<h2 id="doc-docs--bring-your-data___input-map">Input map</h2>
-<div class="table" tabindex="0"><table><thead><tr><th>File relative to the new folder</th><th>Example in this project</th></tr></thead><tbody><tr><td><code>correction.json</code></td><td><a href="examples/correction.json">examples/correction.json</a></td></tr></tbody></table></div>
-<p>Supply an initial correction receipt. The program starts a fresh local simulation, loses the response and checks the same event. It cannot query a real provider. Preserve the authoritative event and use a supported lookup if a live response is missing.</p>
-<p><strong>Change one thing in a practice copy.</strong> Use examples/restored.json in place of correction.json in the practice copy. A restoration requires its earlier event. Use the durable example to test a linked reversal.</p>
-<p><a href="docs/changed-decision.json">See the changed decision</a> · Expected state <code>INVALID</code>.</p>
-<h2 id="doc-docs--bring-your-data___what-to-take-to-the-meeting">What to take to the meeting</h2>
-<p>Confirm an authoritative lookup exists before relying on recovery from a lost response.</p>
-<div class="table" tabindex="0"><table><thead><tr><th>What the command checks</th><th>What the owner still needs to establish</th></tr></thead><tbody><tr><td>Receipt contract</td><td>Actual provider state</td></tr><tr><td>Same event after loss</td><td>Provider support for event lookup</td></tr><tr><td>Simulated effect and resubmission count</td><td>Live delivery or restoration</td></tr></tbody></table></div>
-<p>Read the two columns independently. They list the scope of the review and the questions outside it.</p>
-<h2 id="doc-docs--bring-your-data___save-the-decision-privately">Save the decision privately</h2>
-<p>Append <code>--save</code> and a new path outside the project to an example or folder run. For a separate receipt from the practice folder, run the line below.</p>
-<pre><code>python -I -B -S handoff.py --folder ../delivery-recovery-input --save ../delivery-recovery-decision.json</code></pre>
-<p>The result contains a state, an owner, the scope of the check and the next action. Completed checks also include facts and a fingerprint of the input bytes, controls, workflow and edition. A match supports repeatability. It cannot authenticate the person or system that supplied the files.</p>
-<div class="table" tabindex="0"><table><thead><tr><th>Exit</th><th>Meaning</th><th>Owner action</th></tr></thead><tbody><tr><td>0</td><td>REVIEW or successful setup</td><td>Read the evidence before approving any change.</td></tr><tr><td>3</td><td>HOLD</td><td>Keep the restriction in force. Follow the next action.</td></tr><tr><td>4</td><td>UNVERIFIED</td><td>Reacquire missing, changed or out-of-scope evidence.</td></tr><tr><td>2</td><td>INVALID or command error</td><td>Check the parameters, formats and output path. Ignore any incomplete output.</td></tr></tbody></table></div>
-<p>Reacquire the complete correction receipt for a new event. Use the full journal for linked reversals or prior state.</p>
-<p>A completed replay and a decision answer different questions. The replay can pass while the decision is HOLD. Missing evidence can also cause a parser to reject a file. Treat every nonzero status as a stop.</p>
-<h2 id="doc-docs--bring-your-data___local-operating-limits">Local operating limits</h2>
-<ul><li>Only the named files are read from the input folder. Extra files are ignored. Use regular local files, up to 8 MiB each and 32 MiB combined. Individual engines can impose tighter limits.</li><li>Review runs use a temporary local copy and reread the named inputs before returning facts. Use an approved temporary directory. An interrupted run can leave temporary files.</li><li>Keep amounts in the reported currency and unit. Never add overlapping exposure across reports. A missing value is unknown.</li><li>Keep the receipt private. It can expose commercial values even without raw rows. Recheck source freshness, permissions and earlier decisions before taking action. No command here sends, writes back to a provider or grants approval.</li></ul>
-<p><a href="#doc-security">Privacy and reporting</a> · <a href="#doc-docs--design--readme">Type and illustration notices</a></p><p class="raw"><a href="docs/bring-your-data.md">Markdown source</a> · <a href="#doc-readme">Back to overview</a></p></article>
 <article id="doc-docs--decision-note" tabindex="-1" aria-label="Did the first operation land before the reply was lost?"><h1 id="doc-docs--decision-note___did-the-first-operation-land-before-the-reply-was-lost">Did the first operation land before the reply was lost?</h1>
 <p><strong>Read back the original operation.</strong> The example begins with an unknown outcome. A matching receipt confirms one simulated effect. The recovery performs zero additional submissions and retains the original due time.</p>
 <h2 id="doc-docs--decision-note___run-the-first-decision">Run the first decision</h2>
@@ -149,9 +237,14 @@ python -I -B -S handoff.py --folder ../delivery-recovery-input</code></pre>
 <h2 id="doc-docs--decision-note___check-the-next-cycle">Check the next cycle</h2>
 <p>Track unknown deliveries, time to resolution and duplicate effects per distinct operation. Keep unresolved lookups in the report until the actual state is known.</p>
 <p><a href="#doc-docs--bring-your-data">Map your data</a> · <a href="#doc-docs--operator-guide">Operating limits</a> · <a href="#doc-readme">Return to Delivery Recovery</a></p><p class="raw"><a href="docs/decision-note.md">Markdown source</a> · <a href="#doc-readme">Back to overview</a></p></article>
-<article id="doc-docs--design--readme" tabindex="-1" aria-label="Type and illustrations"><h1 id="doc-docs--design--readme___type-and-illustrations">Type and illustrations</h1>
+<article id="doc-docs--design--readme" tabindex="-1" aria-label="Delivery Recovery illustrations"><h1 id="doc-docs--design--readme___delivery-recovery-illustrations">Delivery Recovery illustrations</h1>
+<p><a href="#doc-readme">Back to Delivery Recovery</a> · <a href="docs/design/fonts.css">Typography</a> · <a href="docs/design/theme.css">Page styles</a></p>
+<p>Read the chart beside the <a href="#doc-readme">worked decision</a> and the <a href="#doc-docs--operator-guide">operator guide</a>. The figures come from fictional cases. Check the population and units before comparing them to a separate export.</p>
+<div class="table" tabindex="0"><table><thead><tr><th>Illustration</th><th>Wide layout</th><th>Phone layout</th></tr></thead><tbody><tr><td>Cover</td><td><a href="docs/cover.svg">View wide</a></td><td><a href="docs/cover-small.svg">View narrow</a></td></tr><tr><td>Decision</td><td><a href="docs/decision.svg">View wide</a></td><td><a href="docs/decision-small.svg">View narrow</a></td></tr></tbody></table></div>
+<p>The narrow drawings have their own typesetting. When reviewing changes, check both widths, the text alternative and the numerical labels against the underlying decision.</p>
+<h2 id="doc-docs--design--readme___type-and-artwork-notices">Type and artwork notices</h2>
 <p>The original portfolio and Motive Graph drawings use the same ink, cobalt and paper palette as the sites. The drawings and marks retain their own ownership.</p>
-<p>The embedded typefaces come with their own terms. Read the notices for <a href="docs/design/geist-OFL.txt">Geist</a>, <a href="docs/design/ibm-plex-mono-OFL.txt">IBM Plex Mono</a> and <a href="docs/design/newsreader-OFL.txt">Newsreader</a>.</p><p class="raw"><a href="docs/design/README.md">Markdown source</a> · <a href="#doc-readme">Back to overview</a></p></article>
+<p>The embedded typefaces come with their own terms. Read the notices for <a href="docs/design/geist-OFL.txt">Geist</a>, <a href="docs/design/ibm-plex-mono-OFL.txt">the monospace face</a> and <a href="docs/design/newsreader-OFL.txt">Newsreader</a>.</p><p class="raw"><a href="docs/design/README.md">Markdown source</a> · <a href="#doc-readme">Back to overview</a></p></article>
 <article id="doc-docs--replay" tabindex="-1" aria-label="Replay the decision"><h1 id="doc-docs--replay___replay-the-decision">Replay the decision</h1>
 <p><a href="#doc-readme">Overview</a> · <a href="#doc-docs--operator-guide">Operator guide</a> · <a href="docs/results.json">Original outputs</a></p>
 <p>Run each command from the root. Exit codes belong to the underlying program. The separate rehearsal command compares each output with the original example.</p>
@@ -178,6 +271,19 @@ python -I -B -S handoff.py --folder ../delivery-recovery-input</code></pre>
 <p>Repeat the correction command in the same folder after confirmation. Inspect submitted and the effect count for that original event. Then use the distinct restoration and close commands. Two confirmed events include one compensating action.</p>
 <h3 id="doc-docs--replay___boundary">Boundary</h3>
 <p>The provider here is a local simulation. A live integration needs an actual lookup contract, durable event uniqueness and an owner for uncertain outcomes. The demo cannot guarantee delivery semantics at a third party.</p><p class="raw"><a href="docs/replay.md">Markdown source</a> · <a href="#doc-readme">Back to overview</a></p></article>
+<article id="doc-docs--retry-or-not" tabindex="-1" aria-label="Retry or Not?"><h1 id="doc-docs--retry-or-not___retry-or-not">Retry or Not?</h1>
+<p><strong>A timeout leaves two possibilities.</strong> The provider may have missed the request, or it may have recorded the correction and lost the reply. A second event ID could apply the change twice.</p>
+<p><a href="#doc-readme">Delivery Recovery</a> · <a href="#doc-docs--replay">Journal replay</a> · <a href="#doc-docs--bring-your-data">Use a correction receipt</a></p>
+<h2 id="doc-docs--retry-or-not___rehearse-the-timeout">Rehearse the timeout</h2>
+<p>Run the following from the repository root with Python 3.12.</p>
+<pre><code>python -I -B -S handoff.py --example</code></pre>
+<p>The <a href="docs/example-decision.json">fictional decision</a> returns <code>REVIEW</code> with exit code 0. The first reply is <code>UNKNOWN</code>. A lookup of the same event returns <code>CONFIRMED</code>. The journal shows one simulated effect, no resubmission and the original deadline.</p>
+<h2 id="doc-docs--retry-or-not___decide-what-the-operator-can-do-next">Decide what the operator can do next</h2>
+<div class="table" tabindex="0"><table><thead><tr><th>Evidence available</th><th>Next action</th><th>Keep with the case</th></tr></thead><tbody><tr><td>A matching receipt confirms the original effect</td><td>Reconcile the journal and stop retrying</td><td>Original event ID, effect reference and lookup time</td></tr><tr><td>A lookup is missing or still inconclusive</td><td>Keep delivery unresolved and assign a reviewer</td><td>Last known state, owner and original deadline</td></tr><tr><td>The provider cannot look up the original event</td><td>Escalate for a separate reconciliation</td><td>Original request and provider contract</td></tr><tr><td>The receipt points to a different payload or target</td><td>Hold the case for investigation</td><td>Both versions and their source records</td></tr></tbody></table></div>
+<p>A missing lookup can reflect a delay. Before any controlled retry, establish what the provider guarantees for a repeated request, how long it remembers the key and whether the target and payload are unchanged. Carry the same business obligation forward.</p>
+<h2 id="doc-docs--retry-or-not___prove-the-limit-of-the-rehearsal">Prove the limit of the rehearsal</h2>
+<p>Compare the <a href="examples/correction.json">complete correction</a> with the <a href="docs/changed-decision.json">invalid decision</a>. The incomplete case cannot support a recovery decision. Starting another local run creates a fresh simulation. It tells you nothing about the state of a live provider.</p>
+<p>Use the <a href="#doc-docs--operator-guide">operator guide</a> to document the evidence required for a real reconciliation.</p><p class="raw"><a href="docs/retry-or-not.md">Markdown source</a> · <a href="#doc-readme">Back to overview</a></p></article>
 <article id="doc-contributing" tabindex="-1" aria-label="Report a discrepancy"><h1 id="doc-contributing___reproduce-a-discrepancy">Reproduce a discrepancy</h1>
 <p>Start with a working example on an unmodified copy. Run <code>python -I -B -S try_case.py</code> and preserve its exit code. The <a href="#doc-docs--replay">replay notes</a> distinguish individual decisions from the complete rehearsal.</p>
 <h2 id="doc-contributing___try-one-change">Try one change</h2>
@@ -206,10 +312,26 @@ function setMenu(open){
   menu.setAttribute('aria-expanded',String(open))
   if(open) search.focus()
 }
+const jump=document.querySelector('#section-nav')
+const choose=jump.querySelector('select')
+function updateSections(article,el){
+  const heads=[...article.querySelectorAll('h2[id]')]
+  jump.hidden=heads.length<2
+  choose.replaceChildren(new Option('Top of this guide',article.id))
+  for(const h of heads)choose.add(new Option(h.textContent,h.id))
+  choose.value=heads.includes(el)?el.id:article.id
+}
+choose.addEventListener('change',()=>{
+  const target=document.getElementById(choose.value)
+  if(!target)return
+  if(location.hash==='#'+target.id)display(true)
+  else location.hash=target.id
+})
 function display(focus){
   const target=document.getElementById(location.hash.slice(1))||pages[0]
   const here=target.closest('article')||pages[0]
   setMenu(false)
+  updateSections(here,target)
   if(search.value){search.value="";filter()}
   items.forEach((a,i)=>{
     pages[i].hidden=pages[i]!==here
