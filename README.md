@@ -5,6 +5,8 @@
 
 **A timeout can follow a successful CRM write.** Rehearse the recovery path with a correction receipt and a local provider simulator. A new event ID on retry can apply the same business change twice.
 
+[Run an agent review](docs/agent-run.md) · [Compare runs](docs/agent-run.md#compare-two-reviews)
+
 [**Use your data**](#use-your-own-data) &nbsp; · &nbsp; [Output JSON](docs/example-decision.json) &nbsp; · &nbsp; [Retry or Not?](docs/retry-or-not.md) &nbsp; · &nbsp; [Delivery journal](motivegraph_ledger/delivery.py)
 
 | Recovery after an uncertain write | What to expect |
