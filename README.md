@@ -51,6 +51,37 @@ Read back the original event before retrying. A reversal without its predecessor
 
 [Reproduce the change](docs/bring-your-data.md) · [Copy an agent prompt](docs/starter.md) · [See the correction route](https://github.com/ai-gtm-co/revenue-skills/blob/main/docs/routes.md#correction)
 
+## Resolve an uncertain delivery
+
+**Bring these records.** A correction record with the original event identity, deadline and receipt evidence. [Field map](docs/bring-your-data.md#input-map) · [Next review](https://github.com/ai-gtm-co/reply-desk)
+
+From this checkout, use Python 3.12. Create `../packets` once in a private folder outside Git. The first command creates a fictional packet. The second produces a local decision.
+
+~~~sh
+python -I -B -S agent.py init ../packets/delivery-recovery
+python -I -B -S agent.py run ../packets/delivery-recovery --save ../delivery-recovery-decision.json
+~~~
+
+**Expected result · `REVIEW`.** The simulated readback confirms the original effect. Verify that the live system offers equivalent evidence before deciding on a retry. A business hold exits with code 3.
+
+For a real review, build a separate packet from one authorized export set. Replace every sample file together and use fresh output names. The required paths inside `delivery-recovery/` are `correction.json`.
+
+<details>
+<summary>Open this review in Revenue desk</summary>
+
+Use the matching [Revenue Skills installation](https://github.com/ai-gtm-co/revenue-skills/blob/main/docs/team.md) alongside this checkout. Start here, then switch into the sibling directory.
+
+~~~sh
+cd ../revenue-skills
+python -I -B -S gtm.py workspace ../packets --out ../delivery-recovery-cut
+python -I -B -S gtm.py run-all ../delivery-recovery-cut --exports ../packets --only delivery-recovery --out ../delivery-recovery-checks
+python -I -B -S gtm.py dashboard ../delivery-recovery-cut --run ../delivery-recovery-checks --out ../delivery-recovery-desk.html
+~~~
+
+Open the local HTML file and select **Reviews** for the finding, next step and reviewer. Keep `delivery-recovery-checks/run.json` with the source cut. The [complete outbound review](https://github.com/ai-gtm-co/revenue-skills/blob/main/docs/team.md#outbound) requires the other packets too.
+
+</details>
+
 ## Use your own data
 
 Use Python 3.12 in the project root. Start in a private workspace with a new sibling folder. The first command creates sample files. The second reads that folder locally.
