@@ -13,6 +13,8 @@
 | **Read** | The initial unknown outcome, a lookup of the same event and the number of simulated effects. |
 | **Integration owner** | Confirm that your actual provider supports a matching lookup. Keep conflicting or missing evidence with the integration owner. |
 
+Run `python -I -B -S handoff.py --example --brief` for a short decision with the example files. Add `--brief` to your `--folder` command for the same view of a private export. The saved JSON keeps the exact values for reconciliation.
+
 ## Can the operator safely retry after a timeout?
 
 In this local simulation, the destination records a correction and loses the response. A readback confirms one effect with no second submission.
