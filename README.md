@@ -55,11 +55,12 @@ Read back the original event before retrying. A reversal without its predecessor
 
 **Bring these records.** A correction record with the original event identity, deadline and receipt evidence. [Field map](docs/bring-your-data.md#input-map) · [Next review](https://github.com/ai-gtm-co/reply-desk)
 
-From this checkout, use Python 3.12. Create `../packets` once in a private folder outside Git. The first command creates a fictional packet. The second produces a local decision.
+From this checkout, use Python 3.12. Create `../packets` once in a private folder outside Git. The first command creates a fictional packet. [Preflight](docs/agent-run.md#check-the-packet-before-review) checks the inputs. The last command checks that the same files reached the decision.
 
 ~~~sh
 python -I -B -S agent.py init ../packets/delivery-recovery
-python -I -B -S agent.py run ../packets/delivery-recovery --save ../delivery-recovery-decision.json
+python -I -B -S agent.py preflight ../packets/delivery-recovery --save ../delivery-recovery-ready.json
+python -I -B -S agent.py run ../packets/delivery-recovery --expect ../delivery-recovery-ready.json --save ../delivery-recovery-decision.json
 ~~~
 
 **Expected result · `REVIEW`.** The simulated readback confirms the original effect. Verify that the live system offers equivalent evidence before deciding on a retry. A business hold exits with code 3.
