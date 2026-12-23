@@ -5,7 +5,7 @@
 
 **A timeout can follow a successful CRM write.** Rehearse the recovery path with a correction receipt and a local provider simulator. A new event ID on retry can apply the same business change twice.
 
-[Run an agent review](docs/agent-run.md) · [Compare runs](docs/agent-run.md#compare-two-reviews)
+[Agent starter](docs/starter.md) · [Run an agent review](docs/agent-run.md) · [Compare runs](docs/agent-run.md#compare-two-reviews)
 
 [**Use your data**](#use-your-own-data) &nbsp; · &nbsp; [Output JSON](docs/example-decision.json) &nbsp; · &nbsp; [Retry or Not?](docs/retry-or-not.md) &nbsp; · &nbsp; [Delivery journal](motivegraph_ledger/delivery.py)
 
@@ -36,6 +36,20 @@ In this local simulation, the destination records a correction and loses the res
 Compare the correction with the [linked restoration](examples/restored.json). Trace the original event, the event it reverses and the two separate receipts in [the local results](docs/results.json).
 
 [Saved outcomes](docs/results.json) &nbsp; · &nbsp; [Correction receipt](examples/correction.json)
+
+## Is a retry safe after a timeout?
+
+Fictional replay with one change to the input.
+
+| Receipt supplied | Original event | Unlinked reversal |
+| --- | --- | --- |
+| Confirmed simulated effects | 1 effect | Unknown |
+| Resubmission | None | Blocked |
+| Review | [REVIEW](docs/example-decision.json) | [INVALID](docs/changed-decision.json) |
+
+Read back the original event before retrying. A reversal without its predecessor cannot establish what happened. Ask for the event pair.
+
+[Reproduce the change](docs/bring-your-data.md) · [Copy an agent prompt](docs/starter.md) · [See the correction route](https://github.com/ai-gtm-co/revenue-skills/blob/main/docs/routes.md#correction)
 
 ## Use your own data
 
