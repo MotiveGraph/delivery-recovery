@@ -22,12 +22,20 @@ CREATE TABLE IF NOT EXISTS delivery (
 CREATE TABLE IF NOT EXISTS trail (
     seq INTEGER PRIMARY KEY, event TEXT NOT NULL REFERENCES delivery(event), state TEXT NOT NULL
 );
+CREATE TABLE IF NOT EXISTS resolution (
+    seq INTEGER PRIMARY KEY, event TEXT NOT NULL REFERENCES delivery(event), basis TEXT NOT NULL, review TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS readback (
+    seq INTEGER PRIMARY KEY, event TEXT NOT NULL REFERENCES delivery(event), answer TEXT NOT NULL,
+    observed TEXT, receipt TEXT
+);
 CREATE VIEW IF NOT EXISTS open_duties AS
 SELECT event,reference,state,json_extract(payload,'$.owner') AS owner,
        json_extract(payload,'$.due') AS due
 FROM delivery WHERE state <> 'CONFIRMED';
 """
-FAULTS = ("normal", "lost", "refuse", "unavailable", "conflict", "partial")
+FAULTS = ("normal", "lost", "refuse", "unavailable", "conflict", "partial",
+          "after-prepare", "after-dispatch", "after-submit")
 
 
 def utc(raw):
@@ -89,42 +97,89 @@ def register(db, record):
     attempt = "attempt-" + digest([snapshot, event])[:32]
     db.execute("INSERT INTO delivery VALUES(?,?,?,?,?,?,?,?,?,?,?)",
                (event, digest(record), dump(record), business, attempt, snapshot,
-                effect["revision"], ref, "STARTED", None, reverses))
-    note(db, event, "STARTED")
+                effect["revision"], ref, "PREPARED", None, reverses))
+    note(db, event, "PREPARED")
     return True
 
 
-def deliver(folder, record, fault="normal"):
-    """Each delivery spans two separate SQLite files. Only the first reservation can submit."""
-    check(fault in FAULTS, "FAULT")
+UNCERTAIN = {"STARTED", "DISPATCHED", "UNKNOWN"}
+
+
+def guard(record, state):
+    return digest(["delivery-review/1", digest(record), record["event"], record["effects"][0]["revision"], state])
+
+
+def authorize(db, record, state, review):
+    check(type(review) is dict and set(review) == {"schema", "event", "action", "basis", "reviewer", "at"}
+          and review["schema"] == "delivery-resolution/1" and review["event"] == record["event"]
+          and review["basis"] == guard(record, state) and utc(review["at"]) >= utc(record["at"])
+          and type(review["reviewer"]) is str and re.fullmatch("[a-zA-Z0-9][a-zA-Z0-9._-]{0,63}", review["reviewer"]),
+          "CHANGED_RESOLUTION")
+    check((state == "PREPARED" and review["action"] == "dispatch_prepared") or
+          (state in UNCERTAIN and review["action"] == "fence_attempt"), "UNSAFE_RESOLUTION")
+    db.execute("INSERT INTO resolution(event,basis,review) VALUES(?,?,?)",
+               (record["event"], review["basis"], dump(review)))
+
+
+def deliver(folder, record, fault="normal", resolution=None):
+    """Reserve, claim once, then reconcile. A legacy STARTED row may already have left the process."""
+    check(fault in FAULTS and (resolution is None or fault == "normal"), "FAULT")
     validate(record)
     event = record["event"]
     folder = Path(folder)
     folder.mkdir(exist_ok=True)
+    ledger, service = folder / "delivery.sqlite", folder / "provider.sqlite"
+    check(not ledger.is_symlink() and not service.is_symlink(), "LINKED_STORE")
+    check(not ledger.exists() or service.is_file(), "MISSING_PROVIDER_STORE")
+    check(resolution is None or ledger.is_file(), "UNKNOWN_RESERVATION")
     provider = Provider(folder)
-    with closing(sqlite3.connect(folder / "delivery.sqlite", timeout=10, isolation_level=None)) as db:
+    with closing(sqlite3.connect(ledger, timeout=10, isolation_level=None)) as db:
         db.execute("PRAGMA foreign_keys=ON")
         db.execute("PRAGMA synchronous=FULL")
         db.executescript(SCHEMA)
         db.execute("BEGIN IMMEDIATE")
+        if resolution is not None:
+            check(db.execute("SELECT 1 FROM delivery WHERE event=?", (event,)).fetchone(), "UNKNOWN_RESERVATION")
         fresh = register(db, record)
         key, attempt, decision, state, ref, reverses = db.execute(
             "SELECT business_key,attempt,decision,state,provider_receipt,reverses FROM delivery WHERE event=?",
             (event,)).fetchone()
+        check(decision == digest(record) and attempt == "attempt-" + digest([record["snapshot"], event])[:32]
+              and key == "link-" + digest([record["snapshot"], record["reference"],
+                                          record["effects"][0]["revision"]])[:36], "KEY_DRIFT")
         db.commit()
-        if fresh:
+        submitted, fence = False, False
+        if (fresh and fault != "after-prepare") or resolution is not None:
+            # A stopped PREPARED worker can race a reviewer. Only the winner of
+            # this transaction is permitted to cross the dispatch boundary.
+            db.execute("BEGIN IMMEDIATE")
+            state = db.execute("SELECT state FROM delivery WHERE event=?", (event,)).fetchone()[0]
+            if resolution is not None:
+                authorize(db, record, state, resolution)
+                fence = resolution["action"] == "fence_attempt"
+            if state == "PREPARED":
+                check(provider.audit(key)["attempts"] == 0, "EXISTING_ATTEMPT")
+                note(db, event, "DISPATCHED")
+                state = "DISPATCHED"
+                submitted = fault != "after-dispatch"
+            db.commit()
+        if submitted:
             provider.submit(key, attempt, decision, refuse=fault == "refuse")
-        # Retrying an uncertain event only polls. A timeout cannot justify another submit.
-        if state in {"STARTED", "UNKNOWN"}:
+        if fence:
+            provider.fence(key, attempt, decision)
+        if state in UNCERTAIN and fault not in {"after-dispatch", "after-submit"}:
             answer, observed, receipt = provider.poll(
                 key, attempt, fault="unavailable" if fault == "lost" else
                 fault if fault in ("unavailable", "partial", "conflict") else None)
             next_state = {"unknown": "UNKNOWN", "absent": "REFUSED", "present": "CONFIRMED"}[answer]
-            if answer == "present" and (observed != decision or not receipt):
+            if (answer == "present" and (observed != decision or not receipt)) or (
+                    answer == "absent" and observed != decision):
                 next_state = "DISPUTED"
             db.execute("BEGIN IMMEDIATE")
             current = db.execute("SELECT state FROM delivery WHERE event=?", (event,)).fetchone()[0]
-            if current in ("STARTED", "UNKNOWN"):
+            if current in UNCERTAIN:
+                db.execute("INSERT INTO readback(event,answer,observed,receipt) VALUES(?,?,?,?)",
+                           (event, answer, observed, receipt))
                 note(db, event, next_state, receipt if next_state == "CONFIRMED" else None)
             db.commit()
         state, ref = db.execute("SELECT state,provider_receipt FROM delivery WHERE event=?", (event,)).fetchone()
@@ -135,11 +190,15 @@ def deliver(folder, record, fault="normal"):
         return dict(schema="delivery-readback/1", event=event, reference=record["reference"],
                     snapshot=record["snapshot"], authority="none", external_actions=0,
                     state="REVIEW" if state == "CONFIRMED" else "HOLD", outcome=state,
-                    submitted=fresh, local_effects=audit["effects"], polls=audit["polls"],
+                    submitted=submitted, local_effects=audit["effects"], polls=audit["polls"],
+                    resolution_basis=guard(record, state) if state in UNCERTAIN | {"PREPARED"} else None,
                     provider_receipt=ref, reverses=reverses, owner=record["owner"], due=record["due"],
                     next={"CONFIRMED": "Compare the recorded effect with the next export.",
                           "REFUSED": "Stop this attempt. Reconcile the refusal with the steward.",
                           "DISPUTED": "Freeze the key and resolve conflicting evidence.",
+                          "PREPARED": "Review the reservation and explicitly dispatch the prepared attempt.",
+                          "DISPATCHED": "Poll the same attempt before any recovery decision.",
+                          "STARTED": "Poll the legacy reservation. It may have been submitted.",
                           "UNKNOWN": "Read back the same event. Keep capacity reserved."}[state])
 
 
@@ -169,16 +228,23 @@ def main():
     mode.add_argument("--receipt", type=Path)
     mode.add_argument("--close", metavar="UTC", help="Check outstanding duties at the current review clock")
     p.add_argument("--fault", choices=FAULTS, default="normal")
+    p.add_argument("--resolve", type=Path, help="A reviewed delivery-resolution/1 for the same reservation.")
     args = p.parse_args()
     try:
         if args.close:
+            check(not args.resolve and args.fault == "normal", "CLOSE_MODE")
             report = close(args.folder, args.close)
         else:
             check(args.receipt.stat().st_size <= 65536, "SIZE")
             raw = json.loads(args.receipt.read_text("utf-8-sig"), object_pairs_hook=decode)
             if raw.get("schema") == "decision-readback/1":
                 raw = raw["receipt"]
-            report = deliver(args.folder, raw, args.fault)
+            resolution = None
+            if args.resolve:
+                check(args.resolve.stat().st_size <= 8192, "SIZE")
+                resolution = json.loads(args.resolve.read_text("utf-8-sig"), object_pairs_hook=decode)
+                check(type(resolution) is dict, "RESOLUTION")
+            report = deliver(args.folder, raw, args.fault, resolution)
         print(json.dumps(report, indent=2))
         return 3 if report["state"] == "HOLD" else 0
     except (ValueError, TypeError, OSError, KeyError, AttributeError, RecursionError, sqlite3.Error) as exc:

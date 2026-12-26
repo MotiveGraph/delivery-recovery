@@ -161,3 +161,7 @@ Once the change is confirmed, rebuild the affected approval list in [Approval Gr
 Version 0.3.0. See the [MIT license](LICENSE). See the [scope and exclusions](NOTICE.md). After extraction, open [Handbook.html](Handbook.html) to search the guides offline. On GitHub the HTML links display source code. [Safe use](SECURITY.md) · [Report a discrepancy](CONTRIBUTING.md)
 
 [Type and illustration notices](docs/design/README.md)
+
+## The process stopped before the acknowledgment
+
+Try the [three interruption points](docs/retry-or-not.md#recover-a-stopped-worker) with separate local folders. A prepared attempt needs a reviewed dispatch. A dispatched attempt might have landed. Poll its original key. A missing result keeps the duty open until a definitive receipt or a provider-side refusal prevents a delayed request from landing. The SQLite simulator is the only provider.

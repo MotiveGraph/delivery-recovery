@@ -60,6 +60,22 @@ class Provider:
             db.execute("INSERT INTO effect VALUES(?,?,?,?)", (unit, attempt, decision, ref))
             return ref
 
+    def fence(self, unit, attempt, decision):
+        """Atomically refuse this attempt if it never landed. A late submit must see that refusal."""
+        name(unit), name(attempt)
+        check(type(decision) is str and re.fullmatch("[a-f0-9]{64}", decision), "DECISION")
+        with self.transaction() as db:
+            row = db.execute("SELECT unit,attempt,decision FROM effect WHERE unit=? OR attempt=?",
+                             (unit, attempt)).fetchall()
+            refusal = db.execute("SELECT unit,decision FROM refused WHERE attempt=?", (attempt,)).fetchone()
+            if row:
+                check(row == [(unit, attempt, decision)] and not refusal, "CONFLICTING_PROVIDER_EVIDENCE")
+            elif refusal:
+                check(refusal == (unit, decision), "CONFLICTING_REFUSAL")
+            else:
+                db.execute("INSERT INTO refused VALUES(?,?,?)", (attempt, unit, decision))
+            db.execute("INSERT INTO visit VALUES(NULL,?,?,'fence')", (unit, attempt))
+
     def poll(self, unit, attempt, *, fault=None):
         """A missing row, unavailable reader or incomplete reference cannot prove absence."""
         name(unit), name(attempt)
@@ -75,8 +91,9 @@ class Provider:
                     return "unknown", None, None
                 observed = digest("disputed") if fault == "conflict" else row[1]
                 return "present", observed, row[2]
-            if db.execute("SELECT 1 FROM refused WHERE unit=? AND attempt=?", (unit, attempt)).fetchone():
-                return "absent", None, None
+            refused = db.execute("SELECT decision FROM refused WHERE unit=? AND attempt=?", (unit, attempt)).fetchone()
+            if refused:
+                return "absent", refused[0], None
             return "unknown", None, None
 
     def audit(self, unit):

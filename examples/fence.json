@@ -1,0 +1,8 @@
+{
+  "schema": "delivery-resolution/1",
+  "event": "decision-22",
+  "action": "fence_attempt",
+  "basis": "b08d4b677bf4becc751b6a4c74cff2a5ce8345f89c212a5ec9c55eae35b142d3",
+  "reviewer": "operator-1",
+  "at": "2026-12-01T12:05:00Z"
+}

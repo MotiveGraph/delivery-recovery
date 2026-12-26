@@ -1,0 +1,8 @@
+{
+  "schema": "delivery-resolution/1",
+  "event": "decision-22",
+  "action": "dispatch_prepared",
+  "basis": "bea1d52be122d911be9aafefb5e15a8ca77c45a02c523a7c88a159bbc9a1f30a",
+  "reviewer": "operator-1",
+  "at": "2026-12-01T12:05:00Z"
+}
