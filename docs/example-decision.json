@@ -5,7 +5,7 @@
     "Same event after loss",
     "Simulated effect and resubmission count"
   ],
-  "edition": "0.3.0",
+  "edition": "0.4.0",
   "external_actions": 0,
   "facts": {
     "lost_reply": "UNKNOWN",
@@ -14,7 +14,7 @@
     "simulated_effects": 1,
     "submitted_again": false
   },
-  "input_sha256": "f1e0c77229167467aeaa03275a7939400af9f09af36d0b4c9240fd9efe56d87f",
+  "input_sha256": "6f2282a001817e0c9646722f3c5167f4ab8b9e6e92f99f009845a924f1c8e2c2",
   "mode": "example",
   "next": "Verify your provider can look up the original event. This rehearsal cannot confirm a live delivery.",
   "owner": "Integration owner",

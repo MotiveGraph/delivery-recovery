@@ -120,11 +120,16 @@ button{border:1px solid var(--rule);color:var(--link);background:var(--paper);bo
 <a href="#doc-docs--replay">Replay the decision</a>
 <a href="#doc-docs--retry-or-not">Retry or Not?</a>
 <a href="#doc-contributing">Report a discrepancy</a>
-<a href="#doc-security">Safe use</a></nav><p role="status" class="nothing" hidden>No matching guides. Try another term.</p></div></aside>
+<a href="#doc-security">Safe use</a>
+<a href="#doc-notice">License scope</a>
+<a href="#doc-docs--agent-run">Run delivery-recovery from an agent</a></nav><p role="status" class="nothing" hidden>No matching guides. Try another term.</p></div></aside>
 <main><label id="section-nav" class="jump" hidden><span>ON THIS PAGE</span><select aria-label="Jump to section"></select></label><article id="doc-readme" tabindex="-1" aria-label="Overview"><h1><picture>  <source media="(max-width: 600px)" srcset="docs/cover-small.svg">  <img src="docs/cover.svg" width="1200" alt="Delivery Recovery · Check whether an update landed before submitting it again."></picture></h1>
 <p><strong>A timeout can follow a successful CRM write.</strong> Rehearse the recovery path with a correction receipt and a local provider simulator. A new event ID on retry can apply the same business change twice.</p>
+<pre><code>python -I -B -S handoff.py --example --brief</code></pre>
+<p><strong>REVIEW (0).</strong> The reply disappears after one simulated write. Readback finds the original effect without resubmitting it. Run locally with Python 3.12.</p>
+<p><a href="docs/starter.md">Agent starter</a> · <a href="#doc-docs--agent-run">Run an agent review</a> · <a href="#doc-docs--agent-run___compare-two-reviews">Compare runs</a></p>
 <p><a href="#doc-readme___use-your-own-data"><strong>Use your data</strong></a>   ·   <a href="docs/example-decision.json">Output JSON</a>   ·   <a href="#doc-docs--retry-or-not">Retry or Not?</a>   ·   <a href="motivegraph_ledger/delivery.py">Delivery journal</a></p>
-<div class="table intro-table" tabindex="0"><table><thead><tr><th>Recovery after an uncertain write</th><th>What to expect</th></tr></thead><tbody><tr><td><strong>Bring</strong></td><td>One correction receipt with its original event identity, target, revision and deadline.</td></tr><tr><td><strong>Read</strong></td><td>The initial unknown outcome, a lookup of the same event and the number of simulated effects.</td></tr><tr><td><strong>Integration owner</strong></td><td>Confirm that your actual provider supports a matching lookup. Keep conflicting or missing evidence with the integration owner.</td></tr></tbody></table></div>
+<div class="table" tabindex="0"><table><thead><tr><th>Recovery after an uncertain write</th><th>What to expect</th></tr></thead><tbody><tr><td><strong>Bring</strong></td><td>One correction receipt with its original event identity, target, revision and deadline.</td></tr><tr><td><strong>Read</strong></td><td>The initial unknown outcome, a lookup of the same event and the number of simulated effects.</td></tr><tr><td><strong>Integration owner</strong></td><td>Confirm that your actual provider supports a matching lookup. Keep conflicting or missing evidence with the integration owner.</td></tr></tbody></table></div>
 <p>Run <code>python -I -B -S handoff.py --example --brief</code> for a short decision with the example files. Add <code>--brief</code> to your <code>--folder</code> command for the same view of a private export. The saved JSON keeps the exact values for reconciliation.</p>
 <h2 id="doc-readme___can-the-operator-safely-retry-after-a-timeout">Can the operator safely retry after a timeout?</h2>
 <p>In this local simulation, the destination records a correction and loses the response. A readback confirms one effect with no second submission.</p>
@@ -132,6 +137,28 @@ button{border:1px solid var(--rule);color:var(--link);background:var(--paper);bo
 <div class="table" tabindex="0"><table><thead><tr><th>Scenario</th><th>Result</th><th>Interpretation</th></tr></thead><tbody><tr><td>Lost reply</td><td><strong>1 effect</strong></td><td>The simulator applied the correction. The caller lacks a reply. Keep the event open and preserve the original request.</td></tr><tr><td>Read back</td><td><strong>0 new submits</strong></td><td>Event decision-22 now has a receipt. The simulator still reports one effect for that event.</td></tr><tr><td>Restore</td><td><strong>1 reversal</strong></td><td>Event decision-23 explicitly reverses decision-22. Its separate receipt preserves both decisions.</td></tr><tr><td>Close</td><td><strong>0 open</strong></td><td>The simulated journal has one compensation and no open duty at 15:01. Check the next source export separately.</td></tr></tbody></table></div>
 <p>Compare the correction with the <a href="examples/restored.json">linked restoration</a>. Trace the original event, the event it reverses and the two separate receipts in <a href="docs/results.json">the local results</a>.</p>
 <p><a href="docs/results.json">Saved outcomes</a>   ·   <a href="examples/correction.json">Correction receipt</a></p>
+<h2 id="doc-readme___is-a-retry-safe-after-a-timeout">Is a retry safe after a timeout?</h2>
+<p>Fictional replay with one change to the input.</p>
+<div class="table" tabindex="0"><table><thead><tr><th>Receipt supplied</th><th>Original event</th><th>Unlinked reversal</th></tr></thead><tbody><tr><td>Confirmed simulated effects</td><td>1 effect</td><td>Unknown</td></tr><tr><td>Resubmission</td><td>None</td><td>Blocked</td></tr><tr><td>Review</td><td><a href="docs/example-decision.json">REVIEW</a></td><td><a href="docs/changed-decision.json">INVALID</a></td></tr></tbody></table></div>
+<p>Read back the original event before retrying. A reversal without its predecessor cannot establish what happened. Ask for the event pair.</p>
+<p><a href="#doc-docs--bring-your-data">Reproduce the change</a> · <a href="docs/starter.md">Copy an agent prompt</a> · <a href="https://github.com/ai-gtm-co/revenue-skills/blob/main/docs/routes.md#correction">See the correction route</a></p>
+<h2 id="doc-readme___resolve-an-uncertain-delivery">Resolve an uncertain delivery</h2>
+<p><strong>Bring these records.</strong> A correction record with the original event identity, deadline and receipt evidence. <a href="#doc-docs--bring-your-data___input-map">Field map</a> · <a href="https://github.com/ai-gtm-co/reply-desk">Next review</a></p>
+<p>From this checkout, use Python 3.12. Create <code>../packets</code> once in a private folder outside Git. The first command creates a fictional packet. <a href="#doc-docs--agent-run___check-the-packet-before-review">Preflight</a> checks the inputs. The last command checks that the same files reached the decision.</p>
+<pre><code>python -I -B -S agent.py init ../packets/delivery-recovery
+python -I -B -S agent.py preflight ../packets/delivery-recovery --save ../delivery-recovery-ready.json
+python -I -B -S agent.py run ../packets/delivery-recovery --expect ../delivery-recovery-ready.json --save ../delivery-recovery-decision.json</code></pre>
+<p><strong>Expected result · <code>REVIEW</code>.</strong> The simulated readback confirms the original effect. Verify that the live system offers equivalent evidence before deciding on a retry. A business hold exits with code 3.</p>
+<p>For a real review, build a separate packet from one authorized export set. Replace every sample file together and use fresh output names. The required paths inside <code>delivery-recovery/</code> are <code>correction.json</code>.</p>
+<details>
+<summary>Open this review in Revenue desk</summary>
+<p>Use the matching <a href="https://github.com/ai-gtm-co/revenue-skills/blob/main/docs/team.md">Revenue Skills installation</a> alongside this checkout. Start here, then switch into the sibling directory.</p>
+<pre><code>cd ../revenue-skills
+python -I -B -S gtm.py workspace ../packets --out ../delivery-recovery-cut
+python -I -B -S gtm.py run-all ../delivery-recovery-cut --exports ../packets --only delivery-recovery --out ../delivery-recovery-checks
+python -I -B -S gtm.py dashboard ../delivery-recovery-cut --run ../delivery-recovery-checks --out ../delivery-recovery-desk.html</code></pre>
+<p>Open the local HTML file and select <strong>Reviews</strong> for the finding, next step and reviewer. Keep <code>delivery-recovery-checks/run.json</code> with the source cut. The <a href="https://github.com/ai-gtm-co/revenue-skills/blob/main/docs/team.md#outbound">complete outbound review</a> requires the other packets too.</p>
+</details>
 <h2 id="doc-readme___use-your-own-data">Use your own data</h2>
 <p>Use Python 3.12 in the project root. Start in a private workspace with a new sibling folder. The first command creates sample files. The second reads that folder locally.</p>
 <pre><code>python -I -B -S handoff.py --init ../delivery-recovery-input
@@ -168,8 +195,10 @@ python -I -B -S review.py LOCAL-TRIAL --close 2026-12-01T15:01:00Z</code></pre>
 <p><a href="#doc-docs--decision-note">Compare both results and prepare the owner’s decision note</a></p>
 <p>Once the change is confirmed, rebuild the affected approval list in <a href="https://github.com/MotiveGraph/approval-graph">Approval Graph</a> from a verified readback and the current register.</p>
 <h2 id="doc-readme___scope-and-feedback">Scope and feedback</h2>
-<p>Version 0.3.0. See the <a href="LICENSE">MIT license</a>. See the <a href="NOTICE.md">scope and exclusions</a>. After extraction, open <a href="Handbook.html">Handbook.html</a> to search the guides offline. On GitHub the HTML links display source code. <a href="#doc-security">Safe use</a> · <a href="#doc-contributing">Report a discrepancy</a></p>
-<p><a href="#doc-docs--design--readme">Type and illustration notices</a></p><p class="raw"><a href="README.md">Markdown source</a> · <a href="#doc-readme">Back to overview</a></p></article>
+<p>Version 0.4.0. <a href="LICENSE">MIT license</a> · <a href="#doc-notice">Scope and exclusions</a>. After extraction, open <a href="Handbook.html">Handbook.html</a> to search the guides offline. On GitHub the HTML links display source code. <a href="#doc-security">Safe use</a> · <a href="#doc-contributing">Report a discrepancy</a></p>
+<p><a href="#doc-docs--design--readme">Type and illustration notices</a></p>
+<h2 id="doc-readme___the-process-stopped-before-the-acknowledgment">The process stopped before the acknowledgment</h2>
+<p>Try the <a href="#doc-docs--retry-or-not___recover-a-stopped-worker">three interruption points</a> with separate local folders. A prepared attempt needs a reviewed dispatch. A dispatched attempt might have landed. Poll its original key. A missing result keeps the duty open until a definitive receipt or a provider-side refusal prevents a delayed request from landing. The SQLite simulator is the only provider.</p></article>
 <article id="doc-docs--bring-your-data" tabindex="-1" aria-label="Use your data"><h1 id="doc-docs--bring-your-data___bring-your-own-data">Bring your own data</h1>
 <p><a href="#doc-readme">Overview</a> · <a href="#doc-docs--operator-guide">Operator guide</a> · <a href="workflow.json">Workflow contract</a> · <a href="docs/decision.schema.json">Decision schema</a></p>
 <p><strong>Integration owner</strong> · Rehearse a lost reply and read the same simulated event back once.</p>
@@ -284,21 +313,71 @@ python -I -B -S handoff.py --folder ../delivery-recovery-input</code></pre>
 <p>A missing lookup can reflect a delay. Before any controlled retry, establish what the provider guarantees for a repeated request, how long it remembers the key and whether the target and payload are unchanged. Carry the same business obligation forward.</p>
 <h2 id="doc-docs--retry-or-not___prove-the-limit-of-the-rehearsal">Prove the limit of the rehearsal</h2>
 <p>Compare the <a href="examples/correction.json">complete correction</a> with the <a href="docs/changed-decision.json">invalid decision</a>. The incomplete case cannot support a recovery decision. Starting another local run creates a fresh simulation. It tells you nothing about the state of a live provider.</p>
-<p>Use the <a href="#doc-docs--operator-guide">operator guide</a> to document the evidence required for a real reconciliation.</p><p class="raw"><a href="docs/retry-or-not.md">Markdown source</a> · <a href="#doc-readme">Back to overview</a></p></article>
+<p>Use the <a href="#doc-docs--operator-guide">operator guide</a> to document the evidence required for a real reconciliation.</p>
+<h2 id="doc-docs--retry-or-not___recover-a-stopped-worker">Recover a stopped worker</h2>
+<p>Choose fresh private folders. These commands use the same fictional receipt in three independent rehearsals. HOLD returns 3. Read the JSON before moving to the next command.</p>
+<p><strong>The worker stopped after saving the request.</strong> The first run commits PREPARED. Running the ordinary command again keeps the reservation on hold. A reviewer can permit exactly one local dispatch of this event.</p>
+<pre><code>python -I -B -S review.py ../prepared --receipt examples/correction.json --fault after-prepare
+python -I -B -S review.py ../prepared --receipt examples/correction.json --resolve examples/resume.json</code></pre>
+<p><strong>The worker claimed the attempt but never reached the simulator.</strong> DISPATCHED marks the point after which the ledger alone cannot prove absence. A lookup returns UNKNOWN. Check the original attempt and ask the local provider to record a final refusal if no effect exists.</p>
+<pre><code>python -I -B -S review.py ../uncertain --receipt examples/correction.json --fault after-dispatch
+python -I -B -S review.py ../uncertain --receipt examples/correction.json
+python -I -B -S review.py ../uncertain --receipt examples/correction.json --resolve examples/fence.json
+python -I -B -S review.py ../uncertain --close 2026-12-01T16:00:00Z</code></pre>
+<p>The provider atomically checks for an existing effect or bars that exact attempt, including a delayed arrival. A refusal remains an open duty for a steward. A subsequent receipt for a different request cannot close it. An ordinary read with no matching row cannot prove absence.</p>
+<p><strong>The worker stopped after the effect.</strong> Readback finds the one accepted effect without a second submit.</p>
+<pre><code>python -I -B -S review.py ../landed --receipt examples/correction.json --fault after-submit
+python -I -B -S review.py ../landed --receipt examples/correction.json</code></pre>
+<p>A private resolution follows the <a href="examples/resume.json">dispatch</a> or <a href="examples/fence.json">provider check</a> example. Review the actual receipt, copy the exact <code>event</code> and current <code>resolution_basis</code> into <code>event</code> and <code>basis</code>, record the responsible reviewer and UTC time, then supply <code>--resolve</code>. The basis includes the payload, revision, event and current outcome. It does not authenticate the person. The ledger records claims in <code>trail</code>, reviewer input in <code>resolution</code> and observations in <code>readback</code>. A legacy STARTED row is uncertain. A conflict stays DISPUTED.</p>
+<p>These are local rehearsals. Keep both databases together in a trusted folder. Never reset one side to retry. A real integration would need provider guarantees for idempotency, authoritative readback, retention and a final refusal. Without those guarantees keep unknown effects on hold.</p></article>
 <article id="doc-contributing" tabindex="-1" aria-label="Report a discrepancy"><h1 id="doc-contributing___reproduce-a-discrepancy">Reproduce a discrepancy</h1>
 <p>Start with a working example on an unmodified copy. Run <code>python -I -B -S try_case.py</code> and preserve its exit code. The <a href="#doc-docs--replay">replay notes</a> distinguish individual decisions from the complete rehearsal.</p>
 <h2 id="doc-contributing___try-one-change">Try one change</h2>
 <p>Repeat the correction command in the same folder after confirmation. Inspect submitted and the effect count for that original event. Then use the distinct restoration and close commands. Two confirmed events include one compensating action.</p>
 <h2 id="doc-contributing___what-makes-a-useful-report">What makes a useful report</h2>
 <ul><li>Record the version and runtime, the command, and one fictional input that isolates the problem.</li><li>State the decision you expected and the governing rule. Describe the actual result, which field differs and who would act on it.</li><li>Include the smallest proposed correction and an example that should stay unchanged. Preserve the existing terms.</li></ul>
-<p><a href="#doc-security">Safe use</a> · <a href="#doc-readme">Overview</a></p><p class="raw"><a href="CONTRIBUTING.md">Markdown source</a> · <a href="#doc-readme">Back to overview</a></p></article>
+<p><a href="#doc-security">Safe use</a> · <a href="#doc-readme">Overview</a></p>
+<h2 id="doc-contributing___report-a-result-you-cannot-explain">Report a result you cannot explain</h2>
+<p>Include the release tag or source revision, runtime version, command with placeholder paths, expected state, actual exit code and a minimal fictional reproduction. Describe the decision that would change. Never attach customer exports, private identifiers, actual messages, access details or screenshots of live records. Follow <a href="#doc-security">the security guide</a> for sensitive reports.</p></article>
 <article id="doc-security" tabindex="-1" aria-label="Safe use"><h1 id="doc-security___safe-use-of-delivery-recovery">Safe use of Delivery Recovery</h1>
 <p>The provider here is a local simulation. A live integration needs an actual lookup contract, durable event uniqueness and an owner for uncertain outcomes. The demo cannot guarantee delivery semantics at a third party.</p>
 <p>Run only a trusted local copy. Use small, permitted records in a dedicated folder. Keep the original exports, review notes and any sensitive output outside version control. A random-looking reference can still identify a customer. Do not attach a live file, screenshot, receipt or log to a public report.</p>
 <p>For a sensitive finding, stop using the affected path. Contact the repository owner through an established private channel. Include the affected version, the command with invented filenames and a minimal fictional reproduction. Keep any original evidence under the data owner’s controls.</p>
 <p><a href="#doc-docs--operator-guide">Operating limits</a> · <a href="#doc-contributing">Report a discrepancy</a></p>
 <h2 id="doc-security___private-reporting-on-github">Private reporting on GitHub</h2>
-<p>If the Security tab offers <strong>Report a vulnerability</strong>, use the private form with fictional data. Otherwise use a verified private channel with <strong>samuelgtm</strong>. Keep the report local until a private channel is available. Never post sensitive details in an issue or a pull request.</p><p class="raw"><a href="SECURITY.md">Markdown source</a> · <a href="#doc-readme">Back to overview</a></p></article></main></div>
+<p>If the Security tab offers <strong>Report a vulnerability</strong>, use the private form with fictional data. Otherwise use a verified private channel with <strong>samuelgtm</strong>. Keep the report local until a private channel is available. Never post sensitive details in an issue or a pull request.</p><p class="raw"><a href="SECURITY.md">Markdown source</a> · <a href="#doc-readme">Back to overview</a></p></article>
+<article id="doc-notice" tabindex="-1" aria-label="License scope"><h1 id="doc-notice___license-scope">License scope</h1>
+<p>The <a href="LICENSE">MIT License</a> covers the original software, data contracts, instructions, documentation and fictional examples in this edition. Retain the copyright and permission notice with copies or substantial portions of that material. Existing permissions for earlier distributions remain in effect.</p>
+<h2 id="doc-notice___design-and-external-material">Design and external material</h2>
+<p>The MIT grant excludes brand names, marks, logos and original illustrations. Use your own identity and artwork when publishing an adaptation. The calculations, example numbers and underlying code are available under MIT.</p>
+<p>Third-party materials retain their own terms. The typefaces embedded in the design files and offline pages carry the following notices.</p>
+<ul><li><a href="docs/design/geist-OFL.txt">Geist</a></li><li><a href="docs/design/ibm-plex-mono-OFL.txt">IBM Plex Mono</a></li><li><a href="docs/design/newsreader-OFL.txt">Newsreader</a></li></ul>
+<p>External references identify their respective sources. The project does not grant access to a provider or rights in data supplied by an operator. Keep private exports and decisions outside the repository.</p></article>
+<article id="doc-docs--agent-run" tabindex="-1" aria-label="Run delivery-recovery from an agent"><h1 id="doc-docs--agent-run___run-delivery-recovery-from-an-agent">Run delivery-recovery from an agent</h1>
+<p>Use the original decision readback. A simulated replay cannot establish what a provider actually received.</p>
+<p>Use Python 3.12 for the wrapper. The review itself requires Python 3.12. Run inside a trusted checkout. Choose a private working directory outside version control for all packets, receipts and reports.</p>
+<pre><code>python -I -B -S agent.py describe
+python -I -B -S agent.py example
+python -I -B -S agent.py init ../packet
+python -I -B -S agent.py preflight ../packet --save ../ready.json --actions ../gaps.csv
+python -I -B -S agent.py run ../packet --expect ../ready.json --save ../first.json --actions ../review.csv</code></pre>
+<p>The first run uses fictional records. Replace the entire packet with a consistent export and set the controls in <a href="#doc-docs--bring-your-data">the input guide</a> before making a real comparison. <code>init</code> creates a new folder. It never updates one in place.</p>
+<h2 id="doc-docs--agent-run___check-the-packet-before-review">Check the packet before review</h2>
+<p><code>preflight</code> checks the 1 required file and lists structural problems by expected path. A <code>READY</code> result exits 0. <code>UNVERIFIED</code> exits 4. Correct the issues in <code>gaps.csv</code> and repeat with new output names.</p>
+<p><code>--expect</code> binds the review to those exact files, the tool edition and any mapping. A change requires a new preflight. The fingerprint detects changed bytes. It cannot verify who supplied them, establish consent or grant approval. Retain the original event identity. A readable receipt does not prove that a second delivery is safe.</p>
+<p>Keep the packet and reports in private folders outside version control. Each output must have a new path. The review checks output paths before writing. Keep <code>ready.json</code> with the resulting decision.</p>
+<h2 id="doc-docs--agent-run___read-the-result">Read the result</h2>
+<p>Read stdout as one JSON object, including on a nonzero exit. <code>describe</code> lists the required files, reviewer and parameters. A completed run puts the original <a href="docs/decision.schema.json">decision</a> under <code>decision</code>. Use <code>decision.facts</code> for calculations, <code>owner</code> and <code>next</code> for the review queue. A setup failure can return a <code>reason</code> without a decision.</p>
+<div class="table" tabindex="0"><table><thead><tr><th>Exit</th><th>State for a review</th><th>Operator action</th></tr></thead><tbody><tr><td>0</td><td><code>REVIEW</code></td><td>Inspect the evidence with the owner.</td></tr><tr><td>2</td><td><code>INVALID</code></td><td>Repair the input or command.</td></tr><tr><td>3</td><td><code>HOLD</code></td><td>Preserve the hold and assign the next step.</td></tr><tr><td>4</td><td><code>UNVERIFIED</code></td><td>Obtain missing or current evidence.</td></tr></tbody></table></div>
+<p><code>--actions</code> writes a private CSV with the reviewer, reason, next step and <code>submitted_again</code> when available. It is a work list. It contains no instructions to write back to a CRM. Use new output names each time.</p>
+<h2 id="doc-docs--agent-run___compare-two-reviews">Compare two reviews</h2>
+<p>After a correction, run the same command with a new receipt name and the same scope.</p>
+<pre><code>python -I -B -S agent.py run ../packet --save ../second.json
+python -I -B -S agent.py compare ../first.json ../second.json</code></pre>
+<p>Repeat any mapping option on both runs. Compare checks tool, edition, input mode and declared currency. It lists changed facts by field path and gives integer deltas in the original units. Review the period and population yourself. A difference alone cannot establish what caused it.</p>
+<p><a href="https://github.com/ai-gtm-co/revenue-skills/blob/main/docs/routes.md">Run connected reviews</a> with the <code>correction</code> route in Revenue Skills. All steps are local and require human review.</p>
+<h2 id="doc-docs--agent-run___what-the-input-check-proves">What the input check proves</h2>
+<p>READY covers the listed paths, file structure and reviewed header map. The receipt identifies the bytes checked. It cannot tell whether a report filter omitted a page, an ID list came from the same export or the right person approved a change. Compare scope, cutoff, currencies and membership against a separate source. Keep the operator decision and any write approval separate.</p></article></main></div>
 <script>
 const pages=[...document.querySelectorAll('article')], items=[...document.querySelectorAll('nav a')]
 const aside=document.querySelector('aside'), menu=aside.querySelector('button'), search=document.querySelector('#find')
