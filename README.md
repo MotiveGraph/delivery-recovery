@@ -11,6 +11,10 @@ python -I -B -S handoff.py --example --brief
 
 **REVIEW (0).** The reply disappears after one simulated write. Readback finds the original effect without resubmitting it. Run locally with Python 3.12.
 
+**Try with a coding agent**
+
+> Rehearse the lost reply locally. Show the observation that distinguishes a completed write from an unknown outcome. Explain when a retry must stop. Do not connect to a provider.
+
 [Agent starter](docs/starter.md) · [Run an agent review](docs/agent-run.md) · [Compare runs](docs/agent-run.md#compare-two-reviews)
 
 [**Use your data**](#use-your-own-data) &nbsp; · &nbsp; [Output JSON](docs/example-decision.json) &nbsp; · &nbsp; [Retry or Not?](docs/retry-or-not.md) &nbsp; · &nbsp; [Delivery journal](motivegraph_ledger/delivery.py)
