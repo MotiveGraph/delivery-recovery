@@ -174,6 +174,8 @@ Version 0.4.0. [MIT license](LICENSE) · [Scope and exclusions](NOTICE.md). Afte
 
 ## The process stopped before the acknowledgment
 
+Run `python -I -B -S receiver.py` to [compare three retry policies](docs/receiver.md) and see what the desk knows when an independent receiver loses a reply.
+
 The [source preview and simulator contract](docs/simulator.md) show four interruptions and their recoveries side by side. Check current consent on each step and keep a missing result with the integration owner.
 
 Try the [three interruption points](docs/retry-or-not.md#recover-a-stopped-worker) with separate local folders. A prepared attempt needs a reviewed dispatch. A dispatched attempt might have landed. Poll its original key. A missing result keeps the duty open until a definitive receipt or a provider-side refusal prevents a delayed request from landing. The SQLite simulator is the only provider.
